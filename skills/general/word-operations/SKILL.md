@@ -46,7 +46,7 @@ description: >-
 
 channel_id 只用 `F_list_open_channels` 返回的短号，不要编造。没有打开的渠道时先 `F_open_document`。
 
-<!-- easywrite:injected-tools:start -->
+<!-- injected-tools:start -->
 ### F_apply_chart_from_xml
 按 XML 套用已有图表。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。
 
@@ -188,4 +188,4 @@ Word 再用 F_insert_image；表格再用 F_excel_image insert；PPT 用 picture
 ### F_toc
 读、插入、更新、删除或复位一份目录。禁止只凭本句调用。本任务里还没读过 skill document-toc 就先读一次。
 display 里的 [目录域 ewC_…] 就是目录编号。
-<!-- easywrite:injected-tools:end -->
+<!-- injected-tools:end -->

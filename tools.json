@@ -1872,7 +1872,7 @@
         },
         "host": {
           "type": "string",
-          "description": "打开用哪个浏览器：yiwrite（内置窗）| chrome | edge。"
+          "description": "打开用哪个浏览器：builtin（内置窗）| chrome | edge。"
         }
       },
       "required": [

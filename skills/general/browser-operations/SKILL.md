@@ -32,7 +32,7 @@ iframe：嵌套的几层会在同一次快照里展开，只要总节点数没�
 
 快照里只有对话框时，按文案点「确定」或「取消」。`prompt` 先对输入框 `type`，再点「确定」。不要去点挂起前的页面 ref，也不要当成页面已经完成撤回或提交。
 
-<!-- easywrite:injected-tools:start -->
+<!-- injected-tools:start -->
 ### F_browser_download
 按 ref 或 URL 下载文件到工作区。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。
 
@@ -49,4 +49,4 @@ iframe：嵌套的几层会在同一次快照里展开，只要总节点数没�
 ### F_capture_document_page_image
 截取已打开表格、PPT、浏览器或知识库 PDF/表格/PPT 的页图或区域图。Word/WPS 页截图暂时不支持。PPT 摸布局一次最多 9 张独立图，编号在文字里；精看用单张。网页不带 ref 仍是当前可视区；带 ref 裁这一块并给其中的节点编号，要再往上传 up（从 1 起）。形状裁切请用 F_capture_ppt_shape。多个形状一次最多 9 张独立图。不要 F_read_ppt_html 整页骨架。禁止只凭本句调用。本任务里还没读过当前任务对应的技能就先读一次。
 同一行的箭头、方框和文字分开编号。回包 note 里的编码和点击是同一份 ref，按 note 点，不要按画面上的小字改号。再 snapshot 之后这些号仍然能点。先看快照树：这一行自己就能点或输入，直接用树上的 ref。行末标了「无法展开」的，下面没有再符合筛选、能印出来的子节点，不要再 snapshot。没标的可以展开看子树。要操作的东西在画面上有、树上没有单独一行，就是被无障碍树缩掉了，对这一行 ref 做一次局部截图，看周围节点的编号，再按 note 操作。再 snapshot 只用于树上还单独留着、下面没有内容的 iframe 行，以及 repeat 行的序号范围。嵌套 iframe 已经展进同一棵树，总节点数不超过上限，不要逐层再 snapshot。不要先不带 ref 截整页。不要对整页、页面根或一大片区域做这种截图。
-<!-- easywrite:injected-tools:end -->
+<!-- injected-tools:end -->

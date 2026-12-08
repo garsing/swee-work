@@ -30,7 +30,7 @@ description: >-
 
 `F_read_excel_range` 的表格和 `path` 导出都只含筛选后仍可见的行。被藏起的行不会出现。两个勾选读回仍是 `in`，不要改写成 `="甲" or ="乙"`。
 
-<!-- easywrite:injected-tools:start -->
+<!-- injected-tools:start -->
 ### F_apply_excel_conditional_format
 列出、添加、替换或清除条件格式。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。
 
@@ -73,4 +73,4 @@ description: >-
 
 ### F_write_excel_range
 按工作表名+A1 写入一块单元格，或清空。一次灌整份 CSV，不要按约 90 行切。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。
-<!-- easywrite:injected-tools:end -->
+<!-- injected-tools:end -->

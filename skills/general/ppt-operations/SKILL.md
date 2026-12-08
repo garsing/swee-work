@@ -29,7 +29,7 @@ description: >-
 已有组复制走拷组，不要先 extract 再 extends。从零新块才 `allow_create` / 库（库不主推；组件库细则见本族 `references/ppt-lib.md`）。插页/改好看仍读纯技能 `ppt-design`。约定 HTML 仍读纯技能 `ppt-html`。
 `add` 后空标题/正文占位符已被引擎清掉；有占位符的旧页 / `duplicate` 页按 ShapeId 改字。
 
-<!-- easywrite:injected-tools:start -->
+<!-- injected-tools:start -->
 ### F_apply_ppt_html
 用工作区 HTML 文件写回一页；默认不能新建，须 allow_create=true；禁止参数里塞 HTML 字符串。改已有 chart 只交 ShapeId+表，引擎写入包内嵌表并回读。禁止只凭本句调用。本任务里还没读过 skill ppt-html 就先读一次。
 约定 HTML 细则必须先读 skill ppt-html。
@@ -71,4 +71,4 @@ ppt-html
 ### F_read_ppt_html
 按页读约定 HTML。定位先 content_only 骨架，不要一上来 query。compact 看结构；完整骨架只留给对齐装饰/看 z。query 是后备（骨架对不上 / 面积排名 / 只要表）。摸布局用截图；不要主动 full=true。禁止只凭本句调用。本任务里还没读过 skill ppt-html 就先读一次。
 约定 HTML 细则必须先读 skill ppt-html。
-<!-- easywrite:injected-tools:end -->
+<!-- injected-tools:end -->
