@@ -3,6 +3,7 @@ name: document-format
 description: >-
   改字须显式 char_format；只对你觉得需要的落点抽样 F_get_format_context，禁止全文逐句读格式。
   写完禁止视觉校验。当前稿段版式用 P_。用户点名改格式时才 F_apply_document_format。
+  字体和样式只从格式工具拿，不要解压文档或用终端、Python 读 xml。
   在用户插入/替换文字须指定格式、或改行距缩进时使用。
   不含知识库模板粗迁/精迁、对齐 KB 模板、页眉页脚（见 word-operations `references/document-format-transfer.md`）。
 ---
@@ -10,6 +11,8 @@ description: >-
 再读一份技能时调用 skill 工具，参数是登记名。本目录 references/ 按本次 skill 加载结果里的资源根读取。
 
 # 文档格式策略（document-format）
+
+抄字体、字号、样式只用 `F_get_format_context` 和 `F_document_style`。抽不到就用默认宋体/12 开写。不要解压文档，不要读 `styles.xml` 或 `document.xml`，不要用终端或 Python 打开这份稿找格式。
 
 ## 一、产品分界（强制显式格式）
 

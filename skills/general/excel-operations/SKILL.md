@@ -1,12 +1,14 @@
 ---
 name: excel-operations
 description: >-
-  Excel / WPS 表格的读区域、写区域、格式、结构、透视与活图。对上此类任务先读本文件。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
+  Excel / WPS 表格的读区域、写区域、格式、结构、透视与活图。对上此类任务先读本文件。已打开的表只用本族工具，不要解压文件或用终端、Python 读写。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
 ---
 
 再读一份技能时调用 skill 工具，参数是登记名。本目录 references/ 按本次 skill 加载结果里的资源根读取。
 
 # Excel / WPS 表格
+
+已打开的表格只走本族工具读和写。终端、读文件、写文件留给工作区里的脚本和 CSV。不要解压 xlsx、xls，不要读 `xl/workbook.xml`、`xl/sharedStrings.xml`，不要用 Python 库读写这份表。
 
 定位用 **工作表名 + A1**（如 `Sheet1!A1:D20`），读结果必须带地址，禁止靠数行列去推。
 

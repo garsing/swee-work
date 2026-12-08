@@ -1,7 +1,7 @@
 ---
 name: word-operations
 description: >-
-  Word/WPS 改稿、表、图、润色、版式。对上此类任务先读本文件。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
+  Word/WPS 改稿、表、图、润色、版式。对上此类任务先读本文件。已打开的稿只用本族工具，不要解压文件或用终端、Python 读写。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
 ---
 
 再读一份技能时调用 skill 工具，参数是登记名。本目录 references/ 按本次 skill 加载结果里的资源根读取。
@@ -9,6 +9,8 @@ description: >-
 # Word / WPS 操作
 
 改文字、表、图、润色、页边距时先读本文件，再调本族工具。不要一次连读多个 L2。
+
+已打开的文字稿只走本族工具读和写。终端、读文件、写文件留给工作区里的脚本、CSV 和图片。不要打开、解压或改写 doc、docx，不要读 `word/document.xml`、`word/styles.xml`，不要用 Python 库读写这份稿，也不要据此抄字体或填表。字体和字号向 `F_get_format_context` 或 `F_document_style` 要。几何码不能抽格式时用默认宋体/12。
 
 ## 改字（必须）
 

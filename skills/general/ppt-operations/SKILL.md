@@ -1,12 +1,14 @@
 ---
 name: ppt-operations
 description: >-
-  PPT / WPP 读页、约定 HTML、管页、背景、动画与过渡。对上此类任务先读本文件。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
+  PPT / WPP 读页、约定 HTML、管页、背景、动画与过渡。对上此类任务先读本文件。已打开的稿只用本族工具，不要解压文件或用终端、Python 读写。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
 ---
 
 再读一份技能时调用 skill 工具，参数是登记名。本目录 references/ 按本次 skill 加载结果里的资源根读取。
 
 # PPT / WPP
+
+已打开的演示文稿只走本族工具读和写。终端、读文件、写文件留给工作区里的 HTML、图片和脚本。不要解压 pptx，不要读 `ppt/slides` 里的 xml，不要用 Python 库读写这份稿。
 
 先 `F_get_presentation_content` 看页、`slide_id` 和每页文字，了解整份在讲什么。不要为了扫目录对每一页调用 `F_read_ppt_html`。整稿原图用一次 `F_extract_presentation_images`，不要为抽图逐页读 HTML。改页、对形状才按 `slide_id` 读那一页。约定 HTML 编辑前必须读 skill `ppt-html`。
 
