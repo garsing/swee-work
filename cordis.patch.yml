@@ -1,0 +1,6 @@
+- insert:
+    - id: swee-work
+      name: swee-work
+      inject:
+        - tools
+        - skills

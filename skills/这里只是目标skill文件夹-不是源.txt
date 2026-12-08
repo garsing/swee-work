@@ -1,0 +1,8 @@
+这里只是目标 skill 文件夹，不是源。
+
+运行时读的是本目录里已经生成的 SKILL.md。本文件不会被加载。
+
+要改技能，改源：
+SkillSource
+
+不要改本目录里的 SKILL.md 和 references。下次按 dsh 生成会覆盖技能目录。

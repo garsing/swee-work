@@ -1,0 +1,4492 @@
+[
+  {
+    "name": "F_apply_chart_from_xml",
+    "client_method": "chart.applyFromXml",
+    "description": "按 XML 套用已有图表。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "chart_id": {
+          "type": "string",
+          "description": "图表编号 C_（必填）"
+        },
+        "scope": {
+          "type": "string",
+          "description": "套用范围：all（默认）/ format / data",
+          "enum": [
+            "all",
+            "format",
+            "data"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "ChartConfig XML（与 xml_content 二选一；xml_content 优先）。"
+        },
+        "xml_content": {
+          "type": "string",
+          "description": "内联 ChartConfig XML 字符串（与 filename 二选一）"
+        },
+        "mode": {
+          "type": "string",
+          "description": "数据套用模式，当前仅支持 full（默认）",
+          "enum": [
+            "full"
+          ]
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "chart_id"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_data_provenance",
+    "client_method": "document.applyDataProvenance",
+    "description": "给还没有引用的内容写入数据溯源。已有引用会失败。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "全量溯源项列表（1～50 条）。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "anchor": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "description": "P_/T_/C_/I_ 编码（以 F_get_document_content / insert 返回为准）。正文用 P_ / P_xxxxx_N；不要传 S_。禁止 index。P_ 锚点书签落在定位序列的**末段**。位图 InlineShape → I_；Word Chart → C_（勿混用）。"
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "file",
+                      "web",
+                      "data_fetch",
+                      "kb",
+                      "text"
+                    ],
+                    "description": "来源类型"
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "文件路径，type=file 时必填。C:\\ / D:\\ / \\\\ 开头=本机；其它=当前对话会话目录。旧字段 file 仍认。"
+                  },
+                  "file": {
+                    "type": "string",
+                    "description": "旧字段，等价于 path"
+                  },
+                  "data_source": {
+                    "type": "string",
+                    "description": "数据来源名称，type=file 或 data_fetch 时必填"
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "展示标题，type=file/web/kb 时必填"
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "网页 URL，type=web 时必填"
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "说明文字，type=data_fetch 时必填"
+                  },
+                  "storage_doc_uuid": {
+                    "type": "string",
+                    "description": "知识库文档 UUID，type=kb 时必填"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "自由文本，type=text 时必填"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "description": "仅 P_ 正文项使用（单对象）"
+              },
+              "sources": {
+                "type": "array",
+                "description": "仅 T_/C_/I_ 表/Chart/图片项使用（≥1、≤20）",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "file",
+                        "web",
+                        "data_fetch",
+                        "kb",
+                        "text"
+                      ],
+                      "description": "来源类型"
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "文件路径，type=file 时必填。C:\\ / D:\\ / \\\\ 开头=本机；其它=当前对话会话目录。旧字段 file 仍认。"
+                    },
+                    "file": {
+                      "type": "string",
+                      "description": "旧字段，等价于 path"
+                    },
+                    "data_source": {
+                      "type": "string",
+                      "description": "数据来源名称，type=file 或 data_fetch 时必填"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "展示标题，type=file/web/kb 时必填"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "网页 URL，type=web 时必填"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "说明文字，type=data_fetch 时必填"
+                    },
+                    "storage_doc_uuid": {
+                      "type": "string",
+                      "description": "知识库文档 UUID，type=kb 时必填"
+                    },
+                    "text": {
+                      "type": "string",
+                      "description": "自由文本，type=text 时必填"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "anchor"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 50
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_document_format",
+    "client_method": "document.applyDocumentFormat",
+    "description": "按定位套用或纠偏字符格式。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_paragraph_codes": {
+          "type": "string",
+          "description": "逗号分隔 P_ / P_xxxxx_N，落到段落 Range 后套 char_format。撞码段须原样传 _N；禁止对段落存文 Find。"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "explicit"
+          ],
+          "description": "可省略；有 char_format 即套用"
+        },
+        "char_format": {
+          "type": "object",
+          "description": "显式字符格式；仅写传入字段，不 set_Style。",
+          "properties": {
+            "font_name": {
+              "type": "string",
+              "description": "字体名。写入 Name 与 NameFarEast"
+            },
+            "font_size": {
+              "type": "number",
+              "description": "字号，磅"
+            },
+            "font_color": {
+              "type": "string",
+              "description": "#RRGGBB 或 automatic"
+            },
+            "background_color": {
+              "type": "string",
+              "description": "字符底纹。写字缺省为浅黄"
+            },
+            "is_bold": {
+              "type": "boolean",
+              "description": "加粗"
+            },
+            "has_underline": {
+              "type": "boolean",
+              "description": "有则单线，无则无线"
+            },
+            "has_strikethrough": {
+              "type": "boolean",
+              "description": "删除线"
+            },
+            "name": {
+              "type": "string",
+              "description": "Font.Name"
+            },
+            "name_ascii": {
+              "type": "string",
+              "description": "西文字体"
+            },
+            "name_far_east": {
+              "type": "string",
+              "description": "中文字体"
+            },
+            "name_bi": {
+              "type": "string",
+              "description": "复杂文种字体"
+            },
+            "name_other": {
+              "type": "string",
+              "description": "其他字体"
+            },
+            "size_bi": {
+              "type": "number",
+              "description": "复杂文种字号"
+            },
+            "bold_bi": {
+              "type": "boolean",
+              "description": "复杂文种加粗"
+            },
+            "is_italic": {
+              "type": "boolean",
+              "description": "斜体"
+            },
+            "italic_bi": {
+              "type": "boolean",
+              "description": "复杂文种斜体"
+            },
+            "color_index": {
+              "type": "string",
+              "description": "调色板字色，如 wdRed"
+            },
+            "color_index_bi": {
+              "type": "string",
+              "description": "复杂文种调色板字色"
+            },
+            "text_color": {
+              "type": "object",
+              "description": "主题色对象：rgb、object_theme_color、brightness"
+            },
+            "underline_color": {
+              "type": "string",
+              "description": "下划线颜色，#RRGGBB 或 automatic"
+            },
+            "diacritic_color": {
+              "type": "string",
+              "description": "发音符号颜色"
+            },
+            "underline": {
+              "type": "string",
+              "description": "下划线线型，如 wdUnderlineSingle"
+            },
+            "double_strikethrough": {
+              "type": "boolean",
+              "description": "双删除线"
+            },
+            "is_superscript": {
+              "type": "boolean",
+              "description": "上标"
+            },
+            "is_subscript": {
+              "type": "boolean",
+              "description": "下标"
+            },
+            "shadow": {
+              "type": "boolean",
+              "description": "阴影"
+            },
+            "outline": {
+              "type": "boolean",
+              "description": "空心"
+            },
+            "emboss": {
+              "type": "boolean",
+              "description": "阳文"
+            },
+            "engrave": {
+              "type": "boolean",
+              "description": "阴文"
+            },
+            "small_caps": {
+              "type": "boolean",
+              "description": "小型大写"
+            },
+            "all_caps": {
+              "type": "boolean",
+              "description": "全部大写"
+            },
+            "emphasis_mark": {
+              "type": "string",
+              "description": "着重号，如 wdEmphasisMarkOverSolidCircle"
+            },
+            "scaling": {
+              "type": "number",
+              "description": "字符缩放百分比"
+            },
+            "spacing": {
+              "type": "number",
+              "description": "字符间距，磅"
+            },
+            "position": {
+              "type": "number",
+              "description": "字符位置，磅"
+            },
+            "kerning": {
+              "type": "number",
+              "description": "字距调整，磅"
+            },
+            "disable_character_space_grid": {
+              "type": "boolean",
+              "description": "不按网格对齐字符"
+            },
+            "ligatures": {
+              "type": "string",
+              "description": "连字，如 wdLigaturesStandard"
+            },
+            "number_form": {
+              "type": "string",
+              "description": "数字形式"
+            },
+            "number_spacing": {
+              "type": "string",
+              "description": "数字间距"
+            },
+            "stylistic_set": {
+              "type": "string",
+              "description": "样式集"
+            },
+            "contextual_alternates": {
+              "type": "boolean",
+              "description": "上下文替代项"
+            },
+            "shading": {
+              "type": "object",
+              "description": "texture、background_pattern_color、foreground_pattern_color"
+            },
+            "borders": {
+              "type": "object",
+              "description": "outside_line_style、outside_line_width、outside_color"
+            },
+            "fill": {
+              "type": "object",
+              "description": "visible、transparency、fore_color"
+            },
+            "glow": {
+              "type": "object",
+              "description": "radius、transparency、color"
+            },
+            "line": {
+              "type": "object",
+              "description": "visible、weight、transparency、dash_style、fore_color"
+            },
+            "reflection": {
+              "type": "object",
+              "description": "type、transparency、size"
+            },
+            "text_shadow": {
+              "type": "object",
+              "description": "visible、type、transparency、offset_x、offset_y、fore_color"
+            },
+            "highlight_color_index": {
+              "type": "string",
+              "description": "突出显示，无则为 wdNoHighlight"
+            },
+            "language_id": {
+              "type": "string",
+              "description": "校对语言，如 wdSimplifiedChinese"
+            },
+            "language_id_far_east": {
+              "type": "string",
+              "description": "中日韩校对语言"
+            },
+            "no_proofing": {
+              "type": "boolean",
+              "description": "不检查拼写或语法。WPS 通道写入直接报错"
+            },
+            "fit_text_width": {
+              "type": "number",
+              "description": "适应宽度，磅。0 表示关掉"
+            }
+          }
+        },
+        "text": {
+          "description": "可选。配合一个 P_。只出现一次写字符串；多次写 {value,index}，index 从 1 起。"
+        },
+        "items": {
+          "type": "array",
+          "description": "一次调用套多种字符格式。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_paragraph_codes": {
+                "type": "string"
+              },
+              "text": {
+                "description": "与顶层 text 相同。只配合本项的一个 P_。"
+              },
+              "char_format": {
+                "type": "object",
+                "description": "显式字符格式；仅写传入字段，不 set_Style。",
+                "properties": {
+                  "font_name": {
+                    "type": "string",
+                    "description": "字体名。写入 Name 与 NameFarEast"
+                  },
+                  "font_size": {
+                    "type": "number",
+                    "description": "字号，磅"
+                  },
+                  "font_color": {
+                    "type": "string",
+                    "description": "#RRGGBB 或 automatic"
+                  },
+                  "background_color": {
+                    "type": "string",
+                    "description": "字符底纹。写字缺省为浅黄"
+                  },
+                  "is_bold": {
+                    "type": "boolean",
+                    "description": "加粗"
+                  },
+                  "has_underline": {
+                    "type": "boolean",
+                    "description": "有则单线，无则无线"
+                  },
+                  "has_strikethrough": {
+                    "type": "boolean",
+                    "description": "删除线"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Font.Name"
+                  },
+                  "name_ascii": {
+                    "type": "string",
+                    "description": "西文字体"
+                  },
+                  "name_far_east": {
+                    "type": "string",
+                    "description": "中文字体"
+                  },
+                  "name_bi": {
+                    "type": "string",
+                    "description": "复杂文种字体"
+                  },
+                  "name_other": {
+                    "type": "string",
+                    "description": "其他字体"
+                  },
+                  "size_bi": {
+                    "type": "number",
+                    "description": "复杂文种字号"
+                  },
+                  "bold_bi": {
+                    "type": "boolean",
+                    "description": "复杂文种加粗"
+                  },
+                  "is_italic": {
+                    "type": "boolean",
+                    "description": "斜体"
+                  },
+                  "italic_bi": {
+                    "type": "boolean",
+                    "description": "复杂文种斜体"
+                  },
+                  "color_index": {
+                    "type": "string",
+                    "description": "调色板字色，如 wdRed"
+                  },
+                  "color_index_bi": {
+                    "type": "string",
+                    "description": "复杂文种调色板字色"
+                  },
+                  "text_color": {
+                    "type": "object",
+                    "description": "主题色对象：rgb、object_theme_color、brightness"
+                  },
+                  "underline_color": {
+                    "type": "string",
+                    "description": "下划线颜色，#RRGGBB 或 automatic"
+                  },
+                  "diacritic_color": {
+                    "type": "string",
+                    "description": "发音符号颜色"
+                  },
+                  "underline": {
+                    "type": "string",
+                    "description": "下划线线型，如 wdUnderlineSingle"
+                  },
+                  "double_strikethrough": {
+                    "type": "boolean",
+                    "description": "双删除线"
+                  },
+                  "is_superscript": {
+                    "type": "boolean",
+                    "description": "上标"
+                  },
+                  "is_subscript": {
+                    "type": "boolean",
+                    "description": "下标"
+                  },
+                  "shadow": {
+                    "type": "boolean",
+                    "description": "阴影"
+                  },
+                  "outline": {
+                    "type": "boolean",
+                    "description": "空心"
+                  },
+                  "emboss": {
+                    "type": "boolean",
+                    "description": "阳文"
+                  },
+                  "engrave": {
+                    "type": "boolean",
+                    "description": "阴文"
+                  },
+                  "small_caps": {
+                    "type": "boolean",
+                    "description": "小型大写"
+                  },
+                  "all_caps": {
+                    "type": "boolean",
+                    "description": "全部大写"
+                  },
+                  "emphasis_mark": {
+                    "type": "string",
+                    "description": "着重号，如 wdEmphasisMarkOverSolidCircle"
+                  },
+                  "scaling": {
+                    "type": "number",
+                    "description": "字符缩放百分比"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "description": "字符间距，磅"
+                  },
+                  "position": {
+                    "type": "number",
+                    "description": "字符位置，磅"
+                  },
+                  "kerning": {
+                    "type": "number",
+                    "description": "字距调整，磅"
+                  },
+                  "disable_character_space_grid": {
+                    "type": "boolean",
+                    "description": "不按网格对齐字符"
+                  },
+                  "ligatures": {
+                    "type": "string",
+                    "description": "连字，如 wdLigaturesStandard"
+                  },
+                  "number_form": {
+                    "type": "string",
+                    "description": "数字形式"
+                  },
+                  "number_spacing": {
+                    "type": "string",
+                    "description": "数字间距"
+                  },
+                  "stylistic_set": {
+                    "type": "string",
+                    "description": "样式集"
+                  },
+                  "contextual_alternates": {
+                    "type": "boolean",
+                    "description": "上下文替代项"
+                  },
+                  "shading": {
+                    "type": "object",
+                    "description": "texture、background_pattern_color、foreground_pattern_color"
+                  },
+                  "borders": {
+                    "type": "object",
+                    "description": "outside_line_style、outside_line_width、outside_color"
+                  },
+                  "fill": {
+                    "type": "object",
+                    "description": "visible、transparency、fore_color"
+                  },
+                  "glow": {
+                    "type": "object",
+                    "description": "radius、transparency、color"
+                  },
+                  "line": {
+                    "type": "object",
+                    "description": "visible、weight、transparency、dash_style、fore_color"
+                  },
+                  "reflection": {
+                    "type": "object",
+                    "description": "type、transparency、size"
+                  },
+                  "text_shadow": {
+                    "type": "object",
+                    "description": "visible、type、transparency、offset_x、offset_y、fore_color"
+                  },
+                  "highlight_color_index": {
+                    "type": "string",
+                    "description": "突出显示，无则为 wdNoHighlight"
+                  },
+                  "language_id": {
+                    "type": "string",
+                    "description": "校对语言，如 wdSimplifiedChinese"
+                  },
+                  "language_id_far_east": {
+                    "type": "string",
+                    "description": "中日韩校对语言"
+                  },
+                  "no_proofing": {
+                    "type": "boolean",
+                    "description": "不检查拼写或语法。WPS 通道写入直接报错"
+                  },
+                  "fit_text_width": {
+                    "type": "number",
+                    "description": "适应宽度，磅。0 表示关掉"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "para_format": {
+          "type": "object",
+          "description": "可表达段落样式意图；本期不写入 Word（不 set_Style）。实际生效须传 char_format。",
+          "properties": {
+            "paragraph_style": {
+              "type": "string"
+            },
+            "alignment": {
+              "type": "string"
+            }
+          }
+        },
+        "path": {
+          "type": "string",
+          "description": "会话内 JSON 路径。根对象就是本工具入参。与 items、target_paragraph_codes、char_format、text 不能同时传。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_apply_excel_conditional_format",
+    "client_method": "workbook.applyConditionalFormat",
+    "description": "列出、添加、替换或清除条件格式。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "type": "string",
+          "description": "工作表名（必填）。"
+        },
+        "range": {
+          "type": "string",
+          "description": "纯 A1（必填）。"
+        },
+        "action": {
+          "type": "string",
+          "description": "list | add | replace_all | clear。"
+        },
+        "rule": {
+          "type": "object",
+          "description": "add/replace_all 必填；list/clear 禁止。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "sheet",
+        "range",
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_excel_format",
+    "client_method": "workbook.applyFormat",
+    "description": "给区域套静态数字/边框/填充等格式。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "type": "string",
+          "description": "工作表名（必填）；中文原样。"
+        },
+        "range": {
+          "type": "string",
+          "description": "纯 A1（如 C3 / A1:D1）。禁止含 !；表名用 sheet。单次最多 50000×50 / 2500000 格，超出失败。"
+        },
+        "format": {
+          "type": "object",
+          "description": "至少一项。键跟 spreadsheetml：font.name / font.sz / font.b=\"1\"|\"0\" / font.i / font.color。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "sheet",
+        "range",
+        "format"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_excel_structure",
+    "client_method": "workbook.applyStructure",
+    "description": "合并单元格或插入删除行列；改完须重读地址。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "merge | unmerge | insert_rows | delete_rows | insert_cols | delete_cols。"
+        },
+        "sheet": {
+          "type": "string",
+          "description": "工作表名（必填）。"
+        },
+        "range": {
+          "type": "string",
+          "description": "纯 A1。merge 须矩形（≥2 格，如 A1:C1）；unmerge 单格或矩形；插删必须单格锚点（如 A5 / C1），禁止 A5:C10。"
+        },
+        "count": {
+          "type": "integer",
+          "description": "仅插删有效；默认 1；最多 50。insert_rows：在锚点行前插入 count 行；delete_rows：从锚点行起删 count 行；列同理。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action",
+        "sheet",
+        "range"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_header_footer",
+    "client_method": "document.applyHeaderFooter",
+    "description": "按知识库或已打开源写页眉页脚里的文字和字符格式。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source_channel_id": {
+          "type": "string",
+          "description": "已打开格式源渠道（与知识库定位互斥）"
+        },
+        "storage_doc_uuid": {
+          "type": "string",
+          "description": "知识库 storage 文档 UUID；拉取 section_page_layout.mode 里的页眉页脚"
+        },
+        "document_name": {
+          "type": "string",
+          "description": "知识库 document_name；须与 knowledge_base_uuid 配合"
+        },
+        "knowledge_base_uuid": {
+          "type": "string",
+          "description": "知识库 UUID"
+        },
+        "force_refresh": {
+          "type": "boolean",
+          "description": "本地源强制重抽页布局；默认 false",
+          "default": false
+        },
+        "page_layout_content_mode": {
+          "type": "string",
+          "description": "页眉脚内容模式：auto / format_only / full（默认 auto）"
+        },
+        "apply_headers_footers": {
+          "type": "boolean",
+          "description": "是否应用页眉页脚内容/格式（默认 true）"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_section",
+    "client_method": "document.section",
+    "description": "读、改、插入、删除 Word 节。节号看段落 display 里的 [节 N]。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "get、set、insert、delete"
+        },
+        "section": {
+          "type": "integer",
+          "description": "节号，从 1 起，抄段落 display 里 [节 N] 的数字。get、set、delete 必填"
+        },
+        "target": {
+          "type": "object",
+          "description": "insert 必填。与统一定位相同。分节符写在该范围末尾，不用光标"
+        },
+        "type": {
+          "type": "string",
+          "description": "分节类型：nextPage、nextColumn、continuous、evenPage、oddPage。insert 必填。第 1 节不能 set"
+        },
+        "pgSz": {
+          "type": "object",
+          "description": "纸张。w、h 为磅；orient 为 portrait 或 landscape；code 为纸型代码"
+        },
+        "pgMar": {
+          "type": "object",
+          "description": "边距，磅。top、right、bottom、left、header、footer、gutter"
+        },
+        "pgNumType": {
+          "type": "object",
+          "description": "页码。fmt、start、chapStyle、chapSep。chapSep 用 hyphen、period、colon、emDash、enDash。宿主没有该档时这一项失败，说明不支持；"
+        },
+        "lnNumType": {
+          "type": "object",
+          "description": "行号。countBy、distance（磅）、restart（newPage、newSection、continuous）。start 是页边显示的起始行号，从。"
+        },
+        "cols": {
+          "type": "object",
+          "description": "分栏。num、space、sep、equalWidth、col"
+        },
+        "vAlign": {
+          "type": "string",
+          "description": "垂直对齐：top、center、both、bottom。"
+        },
+        "titlePg": {
+          "type": "boolean",
+          "description": "首页不同"
+        },
+        "evenAndOddHeaders": {
+          "type": "boolean",
+          "description": "奇偶页不同。整篇一份"
+        },
+        "headerReference": {
+          "type": "object",
+          "description": "页眉是否自有。default、even、first。false 表示跟前一节"
+        },
+        "footerReference": {
+          "type": "object",
+          "description": "页脚是否自有。default、even、first。false 表示跟前一节"
+        },
+        "endnotePr": {
+          "type": "object",
+          "description": "尾注。整篇一份，pos 为 sectEnd 或 docEnd，另有 numFmt、numStart、numRestart。改一节即所有节一起改。不同节要设成不同。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_paragraph_format",
+    "client_method": "document.applyParagraphFormat",
+    "description": "按定位套用段落版式（P_）。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_paragraph_codes": {
+          "type": "string",
+          "description": "逗号分隔 P_ 段落编码，表示**一条定位序列**（同 process_actions 段级语义）。"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "explicit"
+          ],
+          "description": "可省略；有 para_format 即套用"
+        },
+        "path": {
+          "type": "string",
+          "description": "会话内 JSON 路径。根对象就是本工具入参。与 items、target_paragraph_codes、para_format 不能同时传。"
+        },
+        "para_format": {
+          "type": "object",
+          "description": "段落格式。可少填。缺键不改。值为 default 时忽略大小写，写成该键的文档默认，直接层仍保留这个键。paragraph_style 不认 default。布。",
+          "properties": {
+            "alignment": {
+              "type": "string",
+              "description": "对齐。inherit 不改。取值见 skill"
+            },
+            "left_indent": {
+              "type": "number",
+              "description": "左缩进，磅"
+            },
+            "right_indent": {
+              "type": "number",
+              "description": "右缩进，磅"
+            },
+            "first_line_indent": {
+              "type": "number",
+              "description": "首行缩进，磅"
+            },
+            "hanging_indent": {
+              "type": "number",
+              "description": "悬挂缩进，磅"
+            },
+            "space_before": {
+              "type": "number",
+              "description": "段前，磅"
+            },
+            "space_after": {
+              "type": "number",
+              "description": "段后，磅"
+            },
+            "line_spacing_rule": {
+              "type": "string",
+              "description": "single/1.5/double/multiple/exact/at_least"
+            },
+            "line_spacing": {
+              "type": "number",
+              "description": "与 line_spacing_rule 成对"
+            },
+            "paragraph_style": {
+              "type": "string",
+              "description": "段落样式名"
+            },
+            "outline_level": {
+              "type": "string",
+              "description": "大纲级别枚举名"
+            },
+            "baseline_alignment": {
+              "type": "string",
+              "description": "基线对齐枚举名"
+            },
+            "reading_order": {
+              "type": "string",
+              "description": "阅读顺序枚举名"
+            },
+            "mirror_indents": {
+              "type": "boolean",
+              "description": "镜像缩进"
+            },
+            "auto_adjust_right_indent": {
+              "type": "boolean",
+              "description": "自动调整右缩进"
+            },
+            "character_unit_left_indent": {
+              "type": "number",
+              "description": "左缩进，字符"
+            },
+            "character_unit_right_indent": {
+              "type": "number",
+              "description": "右缩进，字符"
+            },
+            "character_unit_first_line_indent": {
+              "type": "number",
+              "description": "首行缩进，字符。负值为悬挂"
+            },
+            "line_unit_before": {
+              "type": "number",
+              "description": "段前，行"
+            },
+            "line_unit_after": {
+              "type": "number",
+              "description": "段后，行"
+            },
+            "space_before_auto": {
+              "type": "boolean",
+              "description": "段前自动间距"
+            },
+            "space_after_auto": {
+              "type": "boolean",
+              "description": "段后自动间距"
+            },
+            "disable_line_height_grid": {
+              "type": "boolean",
+              "description": "不与文档网格对齐"
+            },
+            "widow_control": {
+              "type": "boolean",
+              "description": "孤行控制"
+            },
+            "keep_with_next": {
+              "type": "boolean",
+              "description": "与下段同页"
+            },
+            "keep_together": {
+              "type": "boolean",
+              "description": "段中不分页"
+            },
+            "page_break_before": {
+              "type": "boolean",
+              "description": "段前分页"
+            },
+            "no_line_number": {
+              "type": "boolean",
+              "description": "取消行号"
+            },
+            "hyphenation": {
+              "type": "boolean",
+              "description": "断字"
+            },
+            "far_east_line_break_control": {
+              "type": "boolean",
+              "description": "按中文习惯控制首尾字符"
+            },
+            "word_wrap": {
+              "type": "boolean",
+              "description": "允许西文在单词中间换行"
+            },
+            "hanging_punctuation": {
+              "type": "boolean",
+              "description": "标点溢出边界"
+            },
+            "half_width_punctuation_on_top_of_line": {
+              "type": "boolean",
+              "description": "行首标点压缩"
+            },
+            "add_space_between_far_east_and_alpha": {
+              "type": "boolean",
+              "description": "中文与英文自动间距"
+            },
+            "add_space_between_far_east_and_digit": {
+              "type": "boolean",
+              "description": "中文与数字自动间距"
+            },
+            "textbox_tight_wrap": {
+              "type": "string",
+              "description": "文本框环绕枚举名"
+            },
+            "collapsed_by_default": {
+              "type": "boolean",
+              "description": "默认折叠"
+            },
+            "shading": {
+              "type": "object",
+              "description": "段底纹",
+              "properties": {
+                "texture": {
+                  "type": "string",
+                  "description": "图案枚举名"
+                },
+                "background_pattern_color": {
+                  "type": "string",
+                  "description": "#RRGGBB 或 automatic"
+                },
+                "foreground_pattern_color": {
+                  "type": "string",
+                  "description": "#RRGGBB 或 automatic"
+                }
+              }
+            },
+            "borders": {
+              "type": "object",
+              "description": "段边框。只改给出的边",
+              "properties": {
+                "top": {
+                  "type": "object",
+                  "properties": {
+                    "line_style": {
+                      "type": "string",
+                      "description": "边线枚举名，wdLineStyleNone 为无线"
+                    },
+                    "line_width": {
+                      "type": "string",
+                      "description": "线宽枚举名"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "#RRGGBB 或 automatic"
+                    }
+                  }
+                },
+                "bottom": {
+                  "type": "object",
+                  "properties": {
+                    "line_style": {
+                      "type": "string",
+                      "description": "边线枚举名，wdLineStyleNone 为无线"
+                    },
+                    "line_width": {
+                      "type": "string",
+                      "description": "线宽枚举名"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "#RRGGBB 或 automatic"
+                    }
+                  }
+                },
+                "left": {
+                  "type": "object",
+                  "properties": {
+                    "line_style": {
+                      "type": "string",
+                      "description": "边线枚举名，wdLineStyleNone 为无线"
+                    },
+                    "line_width": {
+                      "type": "string",
+                      "description": "线宽枚举名"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "#RRGGBB 或 automatic"
+                    }
+                  }
+                },
+                "right": {
+                  "type": "object",
+                  "properties": {
+                    "line_style": {
+                      "type": "string",
+                      "description": "边线枚举名，wdLineStyleNone 为无线"
+                    },
+                    "line_width": {
+                      "type": "string",
+                      "description": "线宽枚举名"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "#RRGGBB 或 automatic"
+                    }
+                  }
+                },
+                "horizontal": {
+                  "type": "object",
+                  "properties": {
+                    "line_style": {
+                      "type": "string",
+                      "description": "边线枚举名，wdLineStyleNone 为无线"
+                    },
+                    "line_width": {
+                      "type": "string",
+                      "description": "线宽枚举名"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "#RRGGBB 或 automatic"
+                    }
+                  }
+                }
+              }
+            },
+            "tab_stops": {
+              "type": "array",
+              "description": "自定义制表位。传入即换掉全部，空数组表示清空",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "position": {
+                    "type": "number",
+                    "description": "位置，磅"
+                  },
+                  "alignment": {
+                    "type": "string",
+                    "description": "对齐枚举名"
+                  },
+                  "leader": {
+                    "type": "string",
+                    "description": "前导符枚举名"
+                  }
+                }
+              }
+            },
+            "list": {
+              "type": "object",
+              "description": "编号或项目符号。list_string 只读",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "none/bullet/number/outline/picture_bullet"
+                },
+                "level": {
+                  "type": "number",
+                  "description": "级别，从 1 起"
+                },
+                "continue_previous": {
+                  "type": "boolean",
+                  "description": "false 表示另起一份列表"
+                },
+                "number_style": {
+                  "type": "string",
+                  "description": "编号样式枚举名，整份列表共用"
+                },
+                "number_format": {
+                  "type": "string",
+                  "description": "编号格式，整份列表共用"
+                },
+                "start_at": {
+                  "type": "number",
+                  "description": "该级起始值，不是这一段的序号"
+                },
+                "bullet_char": {
+                  "type": "string",
+                  "description": "项目符号字符，整份列表共用"
+                },
+                "picture_path": {
+                  "type": "string",
+                  "description": "图片项目符号的文件路径"
+                }
+              }
+            },
+            "drop_cap": {
+              "type": "object",
+              "description": "首字下沉，只影响这一段",
+              "properties": {
+                "position": {
+                  "type": "string",
+                  "description": "none/drop/margin"
+                },
+                "lines": {
+                  "type": "number",
+                  "description": "占几行"
+                },
+                "font_name": {
+                  "type": "string",
+                  "description": "首字字体"
+                },
+                "distance": {
+                  "type": "number",
+                  "description": "与正文距离，磅"
+                }
+              }
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "description": "一次调用套多种段落版式。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_paragraph_codes": {
+                "type": "string"
+              },
+              "para_format": {
+                "type": "object",
+                "description": "段落格式。可少填。缺键不改。值为 default 时忽略大小写，写成该键的文档默认，直接层仍保留这个键。paragraph_style 不认 default。布。",
+                "properties": {
+                  "alignment": {
+                    "type": "string",
+                    "description": "对齐。inherit 不改。取值见 skill"
+                  },
+                  "left_indent": {
+                    "type": "number",
+                    "description": "左缩进，磅"
+                  },
+                  "right_indent": {
+                    "type": "number",
+                    "description": "右缩进，磅"
+                  },
+                  "first_line_indent": {
+                    "type": "number",
+                    "description": "首行缩进，磅"
+                  },
+                  "hanging_indent": {
+                    "type": "number",
+                    "description": "悬挂缩进，磅"
+                  },
+                  "space_before": {
+                    "type": "number",
+                    "description": "段前，磅"
+                  },
+                  "space_after": {
+                    "type": "number",
+                    "description": "段后，磅"
+                  },
+                  "line_spacing_rule": {
+                    "type": "string",
+                    "description": "single/1.5/double/multiple/exact/at_least"
+                  },
+                  "line_spacing": {
+                    "type": "number",
+                    "description": "与 line_spacing_rule 成对"
+                  },
+                  "paragraph_style": {
+                    "type": "string",
+                    "description": "段落样式名"
+                  },
+                  "outline_level": {
+                    "type": "string",
+                    "description": "大纲级别枚举名"
+                  },
+                  "baseline_alignment": {
+                    "type": "string",
+                    "description": "基线对齐枚举名"
+                  },
+                  "reading_order": {
+                    "type": "string",
+                    "description": "阅读顺序枚举名"
+                  },
+                  "mirror_indents": {
+                    "type": "boolean",
+                    "description": "镜像缩进"
+                  },
+                  "auto_adjust_right_indent": {
+                    "type": "boolean",
+                    "description": "自动调整右缩进"
+                  },
+                  "character_unit_left_indent": {
+                    "type": "number",
+                    "description": "左缩进，字符"
+                  },
+                  "character_unit_right_indent": {
+                    "type": "number",
+                    "description": "右缩进，字符"
+                  },
+                  "character_unit_first_line_indent": {
+                    "type": "number",
+                    "description": "首行缩进，字符。负值为悬挂"
+                  },
+                  "line_unit_before": {
+                    "type": "number",
+                    "description": "段前，行"
+                  },
+                  "line_unit_after": {
+                    "type": "number",
+                    "description": "段后，行"
+                  },
+                  "space_before_auto": {
+                    "type": "boolean",
+                    "description": "段前自动间距"
+                  },
+                  "space_after_auto": {
+                    "type": "boolean",
+                    "description": "段后自动间距"
+                  },
+                  "disable_line_height_grid": {
+                    "type": "boolean",
+                    "description": "不与文档网格对齐"
+                  },
+                  "widow_control": {
+                    "type": "boolean",
+                    "description": "孤行控制"
+                  },
+                  "keep_with_next": {
+                    "type": "boolean",
+                    "description": "与下段同页"
+                  },
+                  "keep_together": {
+                    "type": "boolean",
+                    "description": "段中不分页"
+                  },
+                  "page_break_before": {
+                    "type": "boolean",
+                    "description": "段前分页"
+                  },
+                  "no_line_number": {
+                    "type": "boolean",
+                    "description": "取消行号"
+                  },
+                  "hyphenation": {
+                    "type": "boolean",
+                    "description": "断字"
+                  },
+                  "far_east_line_break_control": {
+                    "type": "boolean",
+                    "description": "按中文习惯控制首尾字符"
+                  },
+                  "word_wrap": {
+                    "type": "boolean",
+                    "description": "允许西文在单词中间换行"
+                  },
+                  "hanging_punctuation": {
+                    "type": "boolean",
+                    "description": "标点溢出边界"
+                  },
+                  "half_width_punctuation_on_top_of_line": {
+                    "type": "boolean",
+                    "description": "行首标点压缩"
+                  },
+                  "add_space_between_far_east_and_alpha": {
+                    "type": "boolean",
+                    "description": "中文与英文自动间距"
+                  },
+                  "add_space_between_far_east_and_digit": {
+                    "type": "boolean",
+                    "description": "中文与数字自动间距"
+                  },
+                  "textbox_tight_wrap": {
+                    "type": "string",
+                    "description": "文本框环绕枚举名"
+                  },
+                  "collapsed_by_default": {
+                    "type": "boolean",
+                    "description": "默认折叠"
+                  },
+                  "shading": {
+                    "type": "object",
+                    "description": "段底纹",
+                    "properties": {
+                      "texture": {
+                        "type": "string",
+                        "description": "图案枚举名"
+                      },
+                      "background_pattern_color": {
+                        "type": "string",
+                        "description": "#RRGGBB 或 automatic"
+                      },
+                      "foreground_pattern_color": {
+                        "type": "string",
+                        "description": "#RRGGBB 或 automatic"
+                      }
+                    }
+                  },
+                  "borders": {
+                    "type": "object",
+                    "description": "段边框。只改给出的边",
+                    "properties": {
+                      "top": {
+                        "type": "object",
+                        "properties": {
+                          "line_style": {
+                            "type": "string",
+                            "description": "边线枚举名，wdLineStyleNone 为无线"
+                          },
+                          "line_width": {
+                            "type": "string",
+                            "description": "线宽枚举名"
+                          },
+                          "color": {
+                            "type": "string",
+                            "description": "#RRGGBB 或 automatic"
+                          }
+                        }
+                      },
+                      "bottom": {
+                        "type": "object",
+                        "properties": {
+                          "line_style": {
+                            "type": "string",
+                            "description": "边线枚举名，wdLineStyleNone 为无线"
+                          },
+                          "line_width": {
+                            "type": "string",
+                            "description": "线宽枚举名"
+                          },
+                          "color": {
+                            "type": "string",
+                            "description": "#RRGGBB 或 automatic"
+                          }
+                        }
+                      },
+                      "left": {
+                        "type": "object",
+                        "properties": {
+                          "line_style": {
+                            "type": "string",
+                            "description": "边线枚举名，wdLineStyleNone 为无线"
+                          },
+                          "line_width": {
+                            "type": "string",
+                            "description": "线宽枚举名"
+                          },
+                          "color": {
+                            "type": "string",
+                            "description": "#RRGGBB 或 automatic"
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "object",
+                        "properties": {
+                          "line_style": {
+                            "type": "string",
+                            "description": "边线枚举名，wdLineStyleNone 为无线"
+                          },
+                          "line_width": {
+                            "type": "string",
+                            "description": "线宽枚举名"
+                          },
+                          "color": {
+                            "type": "string",
+                            "description": "#RRGGBB 或 automatic"
+                          }
+                        }
+                      },
+                      "horizontal": {
+                        "type": "object",
+                        "properties": {
+                          "line_style": {
+                            "type": "string",
+                            "description": "边线枚举名，wdLineStyleNone 为无线"
+                          },
+                          "line_width": {
+                            "type": "string",
+                            "description": "线宽枚举名"
+                          },
+                          "color": {
+                            "type": "string",
+                            "description": "#RRGGBB 或 automatic"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "tab_stops": {
+                    "type": "array",
+                    "description": "自定义制表位。传入即换掉全部，空数组表示清空",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "position": {
+                          "type": "number",
+                          "description": "位置，磅"
+                        },
+                        "alignment": {
+                          "type": "string",
+                          "description": "对齐枚举名"
+                        },
+                        "leader": {
+                          "type": "string",
+                          "description": "前导符枚举名"
+                        }
+                      }
+                    }
+                  },
+                  "list": {
+                    "type": "object",
+                    "description": "编号或项目符号。list_string 只读",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "description": "none/bullet/number/outline/picture_bullet"
+                      },
+                      "level": {
+                        "type": "number",
+                        "description": "级别，从 1 起"
+                      },
+                      "continue_previous": {
+                        "type": "boolean",
+                        "description": "false 表示另起一份列表"
+                      },
+                      "number_style": {
+                        "type": "string",
+                        "description": "编号样式枚举名，整份列表共用"
+                      },
+                      "number_format": {
+                        "type": "string",
+                        "description": "编号格式，整份列表共用"
+                      },
+                      "start_at": {
+                        "type": "number",
+                        "description": "该级起始值，不是这一段的序号"
+                      },
+                      "bullet_char": {
+                        "type": "string",
+                        "description": "项目符号字符，整份列表共用"
+                      },
+                      "picture_path": {
+                        "type": "string",
+                        "description": "图片项目符号的文件路径"
+                      }
+                    }
+                  },
+                  "drop_cap": {
+                    "type": "object",
+                    "description": "首字下沉，只影响这一段",
+                    "properties": {
+                      "position": {
+                        "type": "string",
+                        "description": "none/drop/margin"
+                      },
+                      "lines": {
+                        "type": "number",
+                        "description": "占几行"
+                      },
+                      "font_name": {
+                        "type": "string",
+                        "description": "首字字体"
+                      },
+                      "distance": {
+                        "type": "number",
+                        "description": "与正文距离，磅"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_apply_ppt_html",
+    "client_method": "presentation.applyHtml",
+    "description": "用工作区 HTML 文件写回一页；默认不能新建，须 allow_create=true；禁止参数里塞 HTML 字符串。改已有 chart 只交 ShapeId+表，引擎写入包内嵌表并回读。禁止只凭本句调用。本任务里还没读过 skill ppt-html 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slide_id": {
+          "type": "string",
+          "description": "目标页 COM Slide.SlideID（字符串）。"
+        },
+        "path": {
+          "type": "string",
+          "description": "约定 HTML 文件。"
+        },
+        "allow_create": {
+          "type": "boolean",
+          "description": "本次是否允许新建形状。默认 false：节点缺少本页 ShapeId 或目标页找不到则整次失败。空白页第一次搭骨架才传 true。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "slide_id",
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_source_table_format",
+    "client_method": "table.applySourceFormat",
+    "description": "把知识库源表格格式套到当前稿。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_table_id": {
+          "type": "string",
+          "description": "当前稿表格 T_"
+        },
+        "kb_table_id": {
+          "type": "string",
+          "description": "源 catalog 表 id，从 F_get_table_format_display 原样复制"
+        },
+        "source_channel_id": {
+          "type": "string",
+          "description": "已打开格式源渠道"
+        },
+        "storage_doc_uuid": {
+          "type": "string",
+          "description": "知识库 storage UUID"
+        },
+        "document_name": {
+          "type": "string"
+        },
+        "knowledge_base_uuid": {
+          "type": "string"
+        },
+        "force_refresh": {
+          "type": "boolean",
+          "default": false
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "target_table_id",
+        "kb_table_id"
+      ]
+    }
+  },
+  {
+    "name": "F_apply_table_format_from_xml",
+    "client_method": "table.applyFormatFromXml",
+    "description": "按 XML 套用已有表的格式。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table_id": {
+          "type": "string",
+          "description": "表格编号（例如：'T_eStyRRUe'）"
+        },
+        "path": {
+          "type": "string",
+          "description": "根为 <table> 的稿（可选，与 xml_content 二选一；xml_content 优先）。"
+        },
+        "xml_content": {
+          "type": "string",
+          "description": "XML 格式内容（可选，优先级高于 filename）"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "table_id"
+      ]
+    }
+  },
+  {
+    "name": "F_browser_download",
+    "client_method": "browser.download",
+    "description": "按 ref 或 URL 下载文件到工作区。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "浏览器 channel_id（如 b1）；省略则用默认渠道。"
+        },
+        "ref": {
+          "type": "string",
+          "description": "与 url 二选一。"
+        },
+        "url": {
+          "type": "string",
+          "description": "与 ref 二选一。已知的 http/https 直链（下图、安装包 CDN 等）。"
+        },
+        "path": {
+          "type": "string",
+          "description": "必填。下载落点。C:\\ / D:\\ / \\\\ 开头=本机绝对路径，不上传；其它=当前对话会话目录并同步。"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_browser_interact",
+    "client_method": "browser.interact",
+    "description": "按 ref 点击、输入、滚动、按键或选择。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "click | hover | type | scroll | press | select。"
+        },
+        "actions": {
+          "type": "array",
+          "description": "按顺序做多项。每一项字段与单次相同（action/ref/text/direction/key/option，无 channel_id）。ref 全部抄调用前那。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "ref": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              },
+              "option": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "浏览器 channel_id（如 b1）；省略则用默认渠道。"
+        },
+        "ref": {
+          "type": "string",
+          "description": "最近一次 F_browser_snapshot 给出的 ref=eN。click/hover/type/select 必填；scroll/press 可选。"
+        },
+        "text": {
+          "type": "string",
+          "description": "type 时必填：填入的文本（禁止对密码框）。"
+        },
+        "direction": {
+          "type": "string",
+          "description": "scroll 且无 ref 时：up|down|left|right（默认 down）。"
+        },
+        "key": {
+          "type": "string",
+          "description": "press 时必填。"
+        },
+        "option": {
+          "type": "string",
+          "description": "select 时必填：选项 value 或可见文本。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_browser_navigate",
+    "client_method": "browser.navigate",
+    "description": "打开或跳转易写浏览器页面。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "要打开的 http/https 地址（必填）。"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "是否显示易写浏览窗。省略或 true=显示独立浏览窗，并让 Desktop 进入缩小版；false=隐藏（不抢焦点、不缩 Desktop）。默认 true。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "已有浏览器 channel_id（如 b1）时在该页跳转。省略则复用默认浏览器渠道（若仍存活），否则按 host 打开。"
+        },
+        "host": {
+          "type": "string",
+          "description": "打开用哪个浏览器：yiwrite（易写内置窗）| chrome | edge。"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    }
+  },
+  {
+    "name": "F_browser_snapshot",
+    "client_method": "browser.snapshot",
+    "description": "读取当前页无障碍树并得到可抄写的 ref。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "浏览器 channel_id（如 b1；易写窗或侧栏 Chrome/Edge 页）；省略则使用默认渠道（须为仍存活的浏览器页）。"
+        },
+        "ref": {
+          "type": "string",
+          "description": "可选。省略=读大概（overview）；"
+        },
+        "dom_supplement": {
+          "type": "string",
+          "description": "可选，仅 overview 生效。"
+        },
+        "range_start": {
+          "type": "integer",
+          "description": "可选。重复段序号起点，从 1 计。必须和 range_end、repeat 行的 ref 一起传。这一段会一起展开，一次最多 10 项。"
+        },
+        "range_end": {
+          "type": "integer",
+          "description": "可选。重复段序号终点，含本号。必须和 range_start、repeat 行的 ref 一起传。这一段会一起展开，一次最多 10 项。"
+        },
+        "clear": {
+          "type": "boolean",
+          "description": "可选。忘掉当前记住的 iframe 层。单独传：拍外层壳。再带某一行 iframe 的 ref：先忘掉，再展开这一行。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_clear_data_provenance",
+    "client_method": "document.clearDataProvenance",
+    "description": "清除文档全部数据溯源。没有引用也成功。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1 等）；省略则使用默认文字渠道。"
+        }
+      }
+    }
+  },
+  {
+    "name": "F_close_document",
+    "client_method": "document.close",
+    "description": "关闭已打开文档渠道。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      }
+    }
+  },
+  {
+    "name": "F_close_terminal",
+    "client_method": "terminal.close",
+    "description": "关闭当前对话的终端会话。",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "F_copy_workspace_file",
+    "client_method": "workspace.copyFile",
+    "description": "在本机绝对路径与工作区相对名之间复制单个文件。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "description": "源文件。一侧必须是本机绝对路径（C:\\ / D:\\ / \\\\ 开头），另一侧必须是工作区相对名或裸名（如 inbox/a.csv）。不能读写 Windows /。"
+        },
+        "dest": {
+          "type": "string",
+          "description": "目标文件路径（必须是文件，不能以 / 或 \\\\ 结尾，也不能是已存在的目录）。"
+        }
+      },
+      "required": [
+        "source",
+        "dest"
+      ]
+    }
+  },
+  {
+    "name": "F_create_chart_from_xml",
+    "client_method": "chart.createFromXml",
+    "description": "按 ChartConfig XML 在稿中建图。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "ChartConfig XML。C:\\ / D:\\ / \\\\ 开头=本机绝对路径；其它=当前对话会话目录。旧参数 filename 仍认。"
+        },
+        "position": {
+          "type": "integer",
+          "description": "创建图表的位置（字符位置，从文档开头开始计算）。如果不提供，则默认在当前光标处创建。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_create_table_from_xml",
+    "client_method": "table.createFromXml",
+    "description": "按 TableConfig XML 在稿中建表。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "根为 <table> 的表格稿。"
+        },
+        "target": {
+          "type": "object",
+          "description": "与 process_actions insert / 插图的 target 同构；省略则当前光标。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_delete_chart",
+    "client_method": "chart.delete",
+    "description": "删除稿中指定图表。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "chart_id": {
+          "type": "string",
+          "description": "要删除的图表编号（C_ 前缀），来自 F_get_document_content 或建图返回。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "chart_id"
+      ]
+    }
+  },
+  {
+    "name": "F_delete_image",
+    "client_method": "document.deleteImage",
+    "description": "删除稿中指定普通图片。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "image_id": {
+          "type": "string",
+          "description": "要删除的普通图片编号（I_ 前缀），来自 F_get_document_content 或 F_insert_image 返回。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "image_id"
+      ]
+    }
+  },
+  {
+    "name": "F_delete_table",
+    "client_method": "table.delete",
+    "description": "删除稿中指定表格。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table_id": {
+          "type": "string",
+          "description": "要删除的表格编号（T_ 前缀），来自 F_get_document_content 或建表返回。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "table_id"
+      ]
+    }
+  },
+  {
+    "name": "F_document_style_apply",
+    "client_method": "document.documentStyleApply",
+    "description": "列出稿上的套用、套用、断开套用。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "list_spans",
+            "apply",
+            "clear"
+          ],
+          "description": "列出每一截、套用、断开套用"
+        },
+        "all": {
+          "type": "boolean",
+          "description": "clear 时为 true 则断开正文里全部套用。不能和定位一起用"
+        },
+        "structure": {
+          "type": "string",
+          "description": "套用时的样式名"
+        },
+        "target_paragraph_codes": {
+          "type": "string",
+          "description": "P_，可以多个，用逗号分开"
+        },
+        "target_codes": {
+          "type": "string",
+          "description": "仅一条几何码 T_表_r行_c列，不能和 P_ 写在同一项"
+        },
+        "text": {
+          "description": "只占几个字再写。套用交给统一定位收窄。clear 时删除范围收成这几个字"
+        },
+        "scope": {
+          "type": "string",
+          "description": "不再决定套整段还是套几个字"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_paragraph_codes": {
+                "type": "string",
+                "description": "P_，可以多个，用逗号分开"
+              },
+              "target_codes": {
+                "type": "string",
+                "description": "仅一条几何码 T_表_r行_c列，不能和 P_ 写在同一项"
+              },
+              "text": {
+                "description": "只占几个字时再写。可是字符串，或 {value, index}，index 从 1 起"
+              },
+              "structure": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string",
+                "description": "不再决定套整段还是套几个字。套用看定位得到的范围"
+              }
+            }
+          },
+          "description": "一次套或多处断开。一项失败不影响其他项"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_document_style",
+    "client_method": "document.documentStyle",
+    "description": "列出样式定义、新建或修改。不能删除样式定义。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "list_styles",
+            "customize"
+          ],
+          "description": "列出样式、新建或修改样式定义。不能删除"
+        },
+        "structure": {
+          "type": "string",
+          "description": "改已有样式时的样式名"
+        },
+        "create": {
+          "type": "boolean",
+          "description": "新建时为 true"
+        },
+        "name": {
+          "type": "string",
+          "description": "新建样式名。同名已有则失败"
+        },
+        "text_format": {
+          "type": "object",
+          "description": "只写要放进样式定义的键。没写的键不进样式。",
+          "properties": {
+            "font_name": {
+              "type": "string"
+            },
+            "font_size": {
+              "type": "number"
+            },
+            "font_color": {
+              "type": "string"
+            },
+            "is_bold": {
+              "type": "boolean"
+            },
+            "is_italic": {
+              "type": "boolean"
+            },
+            "has_underline": {
+              "type": "boolean"
+            },
+            "space_before": {
+              "type": "number"
+            },
+            "space_after": {
+              "type": "number"
+            },
+            "left_indent": {
+              "type": "number"
+            },
+            "outline_level": {
+              "type": "string",
+              "description": "大纲级别。Word 中系统内置的标题 1 到标题 9 不允许改"
+            }
+          }
+        },
+        "paragraph_format": {
+          "type": "object",
+          "description": "只写要放进样式定义的键。没写的键不进样式。",
+          "properties": {
+            "font_name": {
+              "type": "string"
+            },
+            "font_size": {
+              "type": "number"
+            },
+            "font_color": {
+              "type": "string"
+            },
+            "is_bold": {
+              "type": "boolean"
+            },
+            "is_italic": {
+              "type": "boolean"
+            },
+            "has_underline": {
+              "type": "boolean"
+            },
+            "space_before": {
+              "type": "number"
+            },
+            "space_after": {
+              "type": "number"
+            },
+            "left_indent": {
+              "type": "number"
+            },
+            "outline_level": {
+              "type": "string",
+              "description": "大纲级别。Word 中系统内置的标题 1 到标题 9 不允许改"
+            }
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_excel_chart",
+    "client_method": "workbook.chart",
+    "description": "列出、创建、抽出、套用或删除底稿内嵌活图。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "list | create | extract | apply | delete。"
+        },
+        "dest": {
+          "type": "object",
+          "description": "create 必填；extract/apply/delete 在无 chart_name 时必填：{ sheet, range }。"
+        },
+        "chart_name": {
+          "type": "string",
+          "description": "图名。create 可选（省略则自动命名）；extract/apply/delete 可用来定位。"
+        },
+        "xml_content": {
+          "type": "string",
+          "description": "create/apply 必填：ChartConfig XML。"
+        },
+        "scope": {
+          "type": "string",
+          "description": "extract 可选（默认 all）；apply 必须显式：format | data | all。"
+        },
+        "sheet": {
+          "type": "string",
+          "description": "list 可选：只列该表嵌入图；省略则整簿。也可写在 dest.sheet。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_excel_image",
+    "client_method": "workbook.image",
+    "description": "列出、插入、更新、删除或导出底稿中的普通图片。要文件路径用 export，list 不写文件。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "list | insert | update | delete | export。export 把普通图片写成 PNG 绝对路径，list 不写文件。"
+        },
+        "sheet": {
+          "type": "string",
+          "description": "工作表名。insert 必填；list/update/delete 可选（缩小范围）。"
+        },
+        "anchor": {
+          "type": "string",
+          "description": "单个 A1（如 B2），不要带表名、不要区域。insert 必填；update 要挪格时再传。"
+        },
+        "path": {
+          "type": "string",
+          "description": "图片路径。C:\\ / D:\\ / \\\\ 开头=本机绝对路径，只读本机。其它（裸名、相对路径）=当前对话会话目录。后缀限 .png / .jpg / .jpeg。"
+        },
+        "width_cm": {
+          "type": "number",
+          "description": "显示宽度（厘米）。insert 省略则 8。update 要改宽时再传。"
+        },
+        "image_id": {
+          "type": "string",
+          "description": "I_ + 8 位。update / delete 必填。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_excel_pivot",
+    "client_method": "workbook.pivot",
+    "description": "列出、创建、刷新或删除数据透视表。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "list | create | refresh | delete。"
+        },
+        "source": {
+          "type": "object",
+          "description": "create 必填：{ sheet, range }。"
+        },
+        "dest": {
+          "type": "object",
+          "description": "create 必填；refresh/delete 在无 name 时必填：{ sheet, cell }。cell 为透视左上角单格（如 H1）。"
+        },
+        "name": {
+          "type": "string",
+          "description": "透视表名。create 可选（省略则 Excel 自动命名）；refresh/delete 可用来定位。"
+        },
+        "sheet": {
+          "type": "string",
+          "description": "list 可选：只列该工作表上的透视；省略则整簿。也可写在 dest.sheet。"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "create：行标签字段名数组；可省略或 []。"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "create：列标签字段名数组；可省略或 []。"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "create 必填：[{ field, agg }]；agg=sum|count|average。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_excel_sort_filter",
+    "client_method": "workbook.sortFilter",
+    "description": "排序和筛选。list 看面板，add/update 写表头行、排序列和筛选列，clear 按序号关掉一块。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "description": "list | add | update | clear。"
+        },
+        "sheet": {
+          "type": "string",
+          "description": "工作表名。必填。"
+        },
+        "index": {
+          "type": "integer",
+          "description": "list 给出的序号，从 1 起。update / clear 必填。add 不要。"
+        },
+        "range": {
+          "type": "string",
+          "description": "表头那一行的纯 A1，例如 C1:F1。"
+        },
+        "sorts": {
+          "type": "array",
+          "description": "排序列。[{column, order}]，order 为 asc 或 desc。前面的列先排。可省略。",
+          "items": {
+            "type": "object"
+          }
+        },
+        "filters": {
+          "type": "array",
+          "description": "筛选列，一列一条。",
+          "items": {
+            "type": "object"
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action",
+        "sheet"
+      ]
+    }
+  },
+  {
+    "name": "F_extract_chart_xml",
+    "client_method": "chart.extractXml",
+    "description": "抽出稿中图表的 ChartConfig XML。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "chart_selection": {
+          "type": "object",
+          "description": "图表选择方式（仅 by_id）",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "选择类型：'by_id'（按图表编号 C_）",
+              "enum": [
+                "by_id"
+              ]
+            },
+            "chart_id": {
+              "type": "string",
+              "description": "图表编号（例如：'C_abc12345'）"
+            }
+          },
+          "required": [
+            "type",
+            "chart_id"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "description": "提取范围：all（默认）/ format / data",
+          "enum": [
+            "all",
+            "format",
+            "data"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "可选。写出 ChartConfig XML 的目标。有 path 则忽略 save_to_file=false。省略且 save_to_file=true 时自。"
+        },
+        "save_to_file": {
+          "type": "boolean",
+          "description": "无 path 时是否落盘（默认 true）。有 path 则一定写。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "chart_selection"
+      ]
+    }
+  },
+  {
+    "name": "F_extract_document_images",
+    "client_method": "document.extractImages",
+    "description": "抽取当前文档图片并给出落盘绝对路径。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "verbose": {
+          "type": "boolean",
+          "description": "是否输出详细信息",
+          "default": false
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_extract_presentation_images",
+    "client_method": "presentation.extractImages",
+    "description": "一次导出当前演示文稿里够大的原图，并在每页文字中标出位置和绝对路径。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_extract_table_format",
+    "client_method": "table.extractFormat",
+    "description": "抽出表格格式 XML。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table_selection": {
+          "type": "object",
+          "description": "表格选择方式（仅 by_id）",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "选择类型：'by_id'（按表格编号 T_）",
+              "enum": [
+                "by_id"
+              ]
+            },
+            "table_id": {
+              "type": "string",
+              "description": "表格编号（例如：'T_eStyRRUe'）"
+            }
+          },
+          "required": [
+            "type",
+            "table_id"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "可选。写出 TableConfig XML 的目标。省略则自动生成会话目录文件名。C:\\ / D:\\ / \\\\ 开头=本机绝对路径；其它=当前对话会话目录。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "table_selection"
+      ]
+    }
+  },
+  {
+    "name": "F_format_transfer",
+    "client_method": "document.formatTransfer",
+    "description": "在已打开文档之间迁移格式。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source_channel_id": {
+          "type": "string",
+          "description": "已打开格式源渠道（与知识库定位互斥）"
+        },
+        "storage_doc_uuid": {
+          "type": "string",
+          "description": "知识库 storage 文档 UUID（与 source_channel_id 互斥）"
+        },
+        "document_name": {
+          "type": "string",
+          "description": "知识库 document_name；须与 knowledge_base_uuid 配合"
+        },
+        "knowledge_base_uuid": {
+          "type": "string",
+          "description": "知识库 UUID；按 document_name 定位时必填"
+        },
+        "force_refresh": {
+          "type": "boolean",
+          "description": "本地源强制重抽本次粗迁需要的格式类；默认 false",
+          "default": false
+        },
+        "page_layout_content_mode": {
+          "type": "string",
+          "description": "页眉脚内容模式：auto / format_only / full（默认 auto）"
+        },
+        "apply_page_setup": {
+          "type": "boolean",
+          "description": "是否应用 mode.page_setup（边距/纸张等）。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_get_data_provenance",
+    "client_method": "document.getDataProvenance",
+    "description": "读取内容上的数据溯源。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      }
+    }
+  },
+  {
+    "name": "F_get_document_content",
+    "client_method": "document.getContent",
+    "description": "读取当前文字渠道的编码正文。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "verbose": {
+          "type": "boolean",
+          "description": "是否输出详细信息",
+          "default": false
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_get_document_page_info",
+    "client_method": "document.getPageInfo",
+    "description": "读取文字渠道的页数等信息。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_get_excel_format",
+    "client_method": "workbook.getFormat",
+    "description": "读取区域上的静态格式。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "type": "string",
+          "description": "工作表名（必填）；中文原样。"
+        },
+        "range": {
+          "type": "string",
+          "description": "纯 A1（必填，如 C3 / A1:G1 / C2:C40）。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "sheet",
+        "range"
+      ]
+    }
+  },
+  {
+    "name": "F_get_format_context",
+    "client_method": "document.getFormatContext",
+    "description": "读取定位序列上的字符格式，供改字抄写。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "一次抽样多处。每项只有 target_paragraph_codes。一项两个定位字段或写 target_codes / S_ → 整单不读。不连续由工具拆开。。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_paragraph_codes": {
+                "type": "string",
+                "description": "逗号分隔的 P_ / P_xxxxx_N。一项只能有这一个定位字段。最好已连续；不连续会按段落快照拆开，空档不读。"
+              },
+              "text": {
+                "description": "可选。配合一个 P_。只出现一次写字符串；多次写 {value,index}，index 从 1 起。"
+              }
+            }
+          }
+        },
+        "target_paragraph_codes": {
+          "type": "string",
+          "description": "无 items 时的一条 P_ 定位序列。"
+        },
+        "text": {
+          "description": "可选。配合一个 P_。"
+        },
+        "context_window": {
+          "type": "integer",
+          "description": "【已废弃】向后兼容保留；Client 忽略，不返回邻居条目。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_get_presentation_content",
+    "client_method": "presentation.getContent",
+    "description": "读取演示文稿有哪些页、slide_id。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_get_workbook_content",
+    "client_method": "workbook.getContent",
+    "description": "读取表格渠道有哪些表、多大、表头预览。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_greet",
+    "client_method": "misc.greet",
+    "description": "按当前时间向用户问好。可选 name、language（zh/en）、use_time_greeting。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "要问候的人名（可选，默认「朋友」）"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "zh",
+            "en"
+          ],
+          "description": "问候语言：zh / en，默认 zh。其它值按中文处理"
+        },
+        "use_time_greeting": {
+          "type": "boolean",
+          "description": "是否按当前时段问好，默认 true"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_insert_blank_page",
+    "client_method": "document.insertBlankPage",
+    "description": "在文字稿新增一页空白。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_number": {
+          "type": "integer",
+          "description": "插在这一页之后（与 F_get_document_page_info / 截图页码同一套）。"
+        },
+        "position": {
+          "type": "string",
+          "description": "仅 start：插在第 1 页之前。与 page_number 互斥。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_insert_document_from_file",
+    "client_method": "document.insertFromFile",
+    "description": "从工作区文件插入到当前文字渠道。需要另起一段时在 txt 末尾加 \\r。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "要插入的文本文件。"
+        },
+        "format": {
+          "type": "object",
+          "description": "字符格式（与 process_actions detail.format 同语义）。只认 char_format。",
+          "properties": {
+            "char_format": {
+              "type": "object",
+              "description": "字面量字符格式；无参考可抄时默认 宋体/小四(12)/不加粗",
+              "properties": {
+                "font_name": {
+                  "type": "string",
+                  "description": "字体名。写入 Name 与 NameFarEast"
+                },
+                "font_size": {
+                  "type": "number",
+                  "description": "字号，磅"
+                },
+                "font_color": {
+                  "type": "string",
+                  "description": "#RRGGBB 或 automatic"
+                },
+                "background_color": {
+                  "type": "string",
+                  "description": "字符底纹。写字缺省为浅黄"
+                },
+                "is_bold": {
+                  "type": "boolean",
+                  "description": "加粗"
+                },
+                "has_underline": {
+                  "type": "boolean",
+                  "description": "有则单线，无则无线"
+                },
+                "has_strikethrough": {
+                  "type": "boolean",
+                  "description": "删除线"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Font.Name"
+                },
+                "name_ascii": {
+                  "type": "string",
+                  "description": "西文字体"
+                },
+                "name_far_east": {
+                  "type": "string",
+                  "description": "中文字体"
+                },
+                "name_bi": {
+                  "type": "string",
+                  "description": "复杂文种字体"
+                },
+                "name_other": {
+                  "type": "string",
+                  "description": "其他字体"
+                },
+                "size_bi": {
+                  "type": "number",
+                  "description": "复杂文种字号"
+                },
+                "bold_bi": {
+                  "type": "boolean",
+                  "description": "复杂文种加粗"
+                },
+                "is_italic": {
+                  "type": "boolean",
+                  "description": "斜体"
+                },
+                "italic_bi": {
+                  "type": "boolean",
+                  "description": "复杂文种斜体"
+                },
+                "color_index": {
+                  "type": "string",
+                  "description": "调色板字色，如 wdRed"
+                },
+                "color_index_bi": {
+                  "type": "string",
+                  "description": "复杂文种调色板字色"
+                },
+                "text_color": {
+                  "type": "object",
+                  "description": "主题色对象：rgb、object_theme_color、brightness"
+                },
+                "underline_color": {
+                  "type": "string",
+                  "description": "下划线颜色，#RRGGBB 或 automatic"
+                },
+                "diacritic_color": {
+                  "type": "string",
+                  "description": "发音符号颜色"
+                },
+                "underline": {
+                  "type": "string",
+                  "description": "下划线线型，如 wdUnderlineSingle"
+                },
+                "double_strikethrough": {
+                  "type": "boolean",
+                  "description": "双删除线"
+                },
+                "is_superscript": {
+                  "type": "boolean",
+                  "description": "上标"
+                },
+                "is_subscript": {
+                  "type": "boolean",
+                  "description": "下标"
+                },
+                "shadow": {
+                  "type": "boolean",
+                  "description": "阴影"
+                },
+                "outline": {
+                  "type": "boolean",
+                  "description": "空心"
+                },
+                "emboss": {
+                  "type": "boolean",
+                  "description": "阳文"
+                },
+                "engrave": {
+                  "type": "boolean",
+                  "description": "阴文"
+                },
+                "small_caps": {
+                  "type": "boolean",
+                  "description": "小型大写"
+                },
+                "all_caps": {
+                  "type": "boolean",
+                  "description": "全部大写"
+                },
+                "emphasis_mark": {
+                  "type": "string",
+                  "description": "着重号，如 wdEmphasisMarkOverSolidCircle"
+                },
+                "scaling": {
+                  "type": "number",
+                  "description": "字符缩放百分比"
+                },
+                "spacing": {
+                  "type": "number",
+                  "description": "字符间距，磅"
+                },
+                "position": {
+                  "type": "number",
+                  "description": "字符位置，磅"
+                },
+                "kerning": {
+                  "type": "number",
+                  "description": "字距调整，磅"
+                },
+                "disable_character_space_grid": {
+                  "type": "boolean",
+                  "description": "不按网格对齐字符"
+                },
+                "ligatures": {
+                  "type": "string",
+                  "description": "连字，如 wdLigaturesStandard"
+                },
+                "number_form": {
+                  "type": "string",
+                  "description": "数字形式"
+                },
+                "number_spacing": {
+                  "type": "string",
+                  "description": "数字间距"
+                },
+                "stylistic_set": {
+                  "type": "string",
+                  "description": "样式集"
+                },
+                "contextual_alternates": {
+                  "type": "boolean",
+                  "description": "上下文替代项"
+                },
+                "shading": {
+                  "type": "object",
+                  "description": "texture、background_pattern_color、foreground_pattern_color"
+                },
+                "borders": {
+                  "type": "object",
+                  "description": "outside_line_style、outside_line_width、outside_color"
+                },
+                "fill": {
+                  "type": "object",
+                  "description": "visible、transparency、fore_color"
+                },
+                "glow": {
+                  "type": "object",
+                  "description": "radius、transparency、color"
+                },
+                "line": {
+                  "type": "object",
+                  "description": "visible、weight、transparency、dash_style、fore_color"
+                },
+                "reflection": {
+                  "type": "object",
+                  "description": "type、transparency、size"
+                },
+                "text_shadow": {
+                  "type": "object",
+                  "description": "visible、type、transparency、offset_x、offset_y、fore_color"
+                },
+                "highlight_color_index": {
+                  "type": "string",
+                  "description": "突出显示，无则为 wdNoHighlight"
+                },
+                "language_id": {
+                  "type": "string",
+                  "description": "校对语言，如 wdSimplifiedChinese"
+                },
+                "language_id_far_east": {
+                  "type": "string",
+                  "description": "中日韩校对语言"
+                },
+                "no_proofing": {
+                  "type": "boolean",
+                  "description": "不检查拼写或语法。WPS 通道写入直接报错"
+                },
+                "fit_text_width": {
+                  "type": "number",
+                  "description": "适应宽度，磅。0 表示关掉"
+                }
+              }
+            }
+          }
+        },
+        "target": {
+          "type": "object",
+          "description": "与 process_actions insert 的 target 同构；省略则当前光标。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_insert_image",
+    "client_method": "document.insertImage",
+    "description": "把图片插入稿中。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "图片路径。C:\\ / D:\\ / \\\\ 开头=本机绝对路径，只读本机。其它（裸名、相对路径、含 ../）=当前对话会话目录。旧参数 filename 仍认。后缀。"
+        },
+        "width_cm": {
+          "type": "number",
+          "description": "插入后显示宽度（厘米），可选，默认 14。高度按图片比例缩放。"
+        },
+        "target": {
+          "type": "object",
+          "description": "与 process_actions insert 的 target 同构；省略则当前光标。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_insert_page_break",
+    "client_method": "document.insertPageBreak",
+    "description": "在文字稿插入分页符，后面的内容从下一页开始。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "object",
+          "description": "与 insert 的 target 同构；省略则当前光标处切断。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_list_comments",
+    "client_method": "document.listComments",
+    "description": "列出 Word/WPS 文字稿上的批注和全文序号。批注里的图在 content 里，当次能看。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "object",
+          "description": "可选。与改字 target 同构。不传则列出全文批注。传了只列出范围整个落在该 Range 里的批注（含落在里面的插入点批注）。返回的 index 仍是全文序号。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_list_document_operations",
+    "client_method": "document.listOperations",
+    "description": "列出当前稿可恢复的操作检查点。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_manage_excel_sheet",
+    "client_method": "workbook.manageSheet",
+    "description": "新增、重命名或删除工作表。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "add",
+            "rename",
+            "delete"
+          ],
+          "description": "add=新建普通工作表；rename=改名；delete=删除（须 confirm=true）"
+        },
+        "name": {
+          "type": "string",
+          "description": "add / rename 时的新表名（中文原样，最多 31 字符）"
+        },
+        "sheet": {
+          "type": "string",
+          "description": "rename / delete 时的当前表名"
+        },
+        "before": {
+          "type": "string",
+          "description": "仅 add 可选：插在该已有普通工作表之前"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "delete 时必须为 true"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_manage_ppt_shape",
+    "client_method": "presentation.manageShape",
+    "description": "按 slide_id 用 delete 删除指定形状，用 clear_shapes 删掉这一页上的全部形状且页还在；group 组成组，duplicate_group 只平移拷组。删页走 F_manage_ppt_slide 的 delete 并 confirm=true。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "delete",
+            "group",
+            "duplicate_group",
+            "clear_shapes"
+          ],
+          "description": "delete=按 ShapeId 删除；"
+        },
+        "slide_id": {
+          "type": "string",
+          "description": "delete/group=本页 COM SlideID；duplicate_group=源页 SlideID"
+        },
+        "to_slide_id": {
+          "type": "string",
+          "description": "仅 duplicate_group：目标页 SlideID；省略且同渠道=源页。跨页/跨渠道必须写"
+        },
+        "shape_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "delete / group 用。约定 HTML 的 ShapeId 数组（sid{SlideID}-s{n} 或 s{n}）。group 至少 2 个本页顶层"
+        },
+        "shape_id": {
+          "type": "string",
+          "description": "delete 可单数；delete/group 与 shape_ids 同时传时放在数组前面，已在数组里则不再加。"
+        },
+        "left": {
+          "description": "仅 duplicate_group：新组框相对目标幻灯片的 left %"
+        },
+        "top": {
+          "description": "仅 duplicate_group：新组框相对目标幻灯片的 top %"
+        },
+        "width": {
+          "description": "本期不认。duplicate_group 传来（含空）即失败，不缩放"
+        },
+        "height": {
+          "description": "本期不认。duplicate_group 传来（含空）即失败，不缩放"
+        },
+        "source_channel_id": {
+          "type": "string",
+          "description": "仅 duplicate_group：源渠道短号；省略=与目标同一条。delete/group 不要带"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action",
+        "slide_id"
+      ]
+    }
+  },
+  {
+    "name": "F_manage_ppt_slide",
+    "client_method": "presentation.manageSlide",
+    "description": "按 slide_id 增删、复制或移动幻灯片；add 会清空空标题/正文占位符。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "add",
+            "duplicate",
+            "delete",
+            "move",
+            "reorder"
+          ],
+          "description": "add=新建页；duplicate=同稿或跨稿按序复制（格式跟源）；delete=删除（须 confirm=true，可 slide_ids）；move=挪到。"
+        },
+        "source_channel_id": {
+          "type": "string",
+          "description": "仅 duplicate：源头渠道；省略=与目标同一渠道。其它 action 带了会失败"
+        },
+        "slide_id": {
+          "type": "string",
+          "description": "COM Slide.SlideID 字符串。"
+        },
+        "slide_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "duplicate：按序复制，可重复。delete：批量删除，不可重复。add/move/reorder 带了会失败"
+        },
+        "to_index": {
+          "type": "integer",
+          "description": "1-based 目标页序。add/duplicate 省略=目标稿尾部（整段挨着插入）；move 必填；已在目标位则成功 no-op"
+        },
+        "layout": {
+          "type": "string",
+          "description": "仅 add 可选：版式显示名（与概览 layout 一致）；找不到则失败"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "仅 reorder：当前全部 slide_id 的新顺序（须集合完全一致）"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "delete 时必须为 true（一批只确认一次）"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_modify_yaml_file",
+    "client_method": "file.modifyYaml",
+    "description": "修改工作区或本机 YAML 文件中的指定键。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "YAML 文件。C:\\ / D:\\ / \\\\ 开头=本机绝对路径；"
+        },
+        "node_path": {
+          "type": "string",
+          "description": "节点路径，使用点号分隔（如：Location.Type、Table.Rows、Data.0.0）"
+        },
+        "new_content": {
+          "type": "string",
+          "description": "新的节点内容（将直接替换原内容）。在 tool_calls arguments 的 JSON 中必须正确转义双引号(\\\")与换行(\\n)。"
+        }
+      },
+      "required": [
+        "path",
+        "node_path",
+        "new_content"
+      ]
+    }
+  },
+  {
+    "name": "F_open_document",
+    "client_method": "document.open",
+    "description": "打开或新建本机文字/表格/演示文稿并建立操作渠道。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "本机绝对路径或工作区相对名；打开已有须存在，新建不得已存在。"
+        },
+        "create_blank": {
+          "type": "boolean",
+          "description": "true=按 path 新建空白；默认 false=打开已有。"
+        },
+        "app": {
+          "type": "string",
+          "enum": [
+            "word",
+            "wps",
+            "excel",
+            "et",
+            "powerpoint",
+            "wpp"
+          ],
+          "description": "指定程序；不写则按系统关联。wps=文字，wpp=演示。"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "F_optimize_table_display",
+    "client_method": "table.optimizeDisplay",
+    "description": "优化表格显示（列宽等）。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table_id": {
+          "type": "string",
+          "description": "表格编号（例如：'T_eStyRRUe'）。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "table_id"
+      ]
+    }
+  },
+  {
+    "name": "F_ppt_animation",
+    "client_method": "presentation.animation",
+    "description": "按 ShapeId 列出或改页内动画。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "list",
+            "add",
+            "replace_all",
+            "clear"
+          ],
+          "description": "list=列出；add=追加一条；replace_all=清页后按数组挂；clear=只删动画"
+        },
+        "slide_id": {
+          "type": "string",
+          "description": "COM Slide.SlideID；list/clear/replace_all 必填"
+        },
+        "ShapeId": {
+          "type": "string",
+          "description": "完整 ShapeId；list/clear 可选过滤；add 必填（或写在 effects[0]）"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ShapeId": {
+                "type": "string",
+                "description": "与 HTML 一致，如 sid256-s5"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "entrance",
+                  "emphasis",
+                  "exit"
+                ]
+              },
+              "effect": {
+                "type": "string",
+                "description": "白名单：appear/fade/fly_in/fly_out/wipe/float_up/grow_shrink/spin"
+              },
+              "trigger": {
+                "type": "string",
+                "enum": [
+                  "on_click",
+                  "with_previous",
+                  "after_previous"
+                ]
+              },
+              "duration_ms": {
+                "type": "integer"
+              },
+              "delay_ms": {
+                "type": "integer"
+              },
+              "dir": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right",
+                  "top",
+                  "bottom"
+                ],
+                "description": "fly_in/fly_out/wipe 必填"
+              },
+              "order": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "ShapeId",
+              "category",
+              "effect"
+            ]
+          },
+          "description": "replace_all 必填（可为 []=清整页）；add 可用长度 1"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "entrance",
+            "emphasis",
+            "exit"
+          ],
+          "description": "仅 add 扁平字段"
+        },
+        "effect": {
+          "type": "string",
+          "description": "仅 add 扁平字段"
+        },
+        "trigger": {
+          "type": "string",
+          "enum": [
+            "on_click",
+            "with_previous",
+            "after_previous"
+          ]
+        },
+        "duration_ms": {
+          "type": "integer"
+        },
+        "delay_ms": {
+          "type": "integer"
+        },
+        "dir": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ]
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_ppt_background",
+    "client_method": "presentation.background",
+    "description": "按 slide_id 读或改这一页自己的幻灯片背景（纯色或图片）。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "list",
+            "get",
+            "set",
+            "clear"
+          ],
+          "description": "list=全表瘦字段；get=单页，图片才落原图；set=设这一页的底；clear=改回跟随母版"
+        },
+        "slide_id": {
+          "type": "string",
+          "description": "COM Slide.SlideID；get/set/clear 必填；list 禁止传"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "picture"
+          ],
+          "description": "set 必填。solid=纯色；picture=这一页自己的图片"
+        },
+        "color": {
+          "type": "string",
+          "description": "kind=solid 必填，#RRGGBB。写入后是固定色，不再跟随主题"
+        },
+        "path": {
+          "type": "string",
+          "description": "kind=picture 必填。工作区相对路径、workspace: 前缀或本机绝对路径。禁止 http/https/data/base64"
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "stretch",
+            "tile"
+          ],
+          "description": "图片摆放。省略且不带摆放字段=拉伸贴边。stretch=拉伸；tile=平铺"
+        },
+        "stretch_left": {
+          "type": "number",
+          "description": "拉伸向左偏移，百分比。正值向内，负值向外。省略为 0"
+        },
+        "stretch_right": {
+          "type": "number",
+          "description": "拉伸向右偏移，百分比"
+        },
+        "stretch_top": {
+          "type": "number",
+          "description": "拉伸向上偏移，百分比"
+        },
+        "stretch_bottom": {
+          "type": "number",
+          "description": "拉伸向下偏移，百分比"
+        },
+        "tile_offset_x": {
+          "type": "number",
+          "description": "平铺水平偏移，磅。省略为 0"
+        },
+        "tile_offset_y": {
+          "type": "number",
+          "description": "平铺垂直偏移，磅。省略为 0"
+        },
+        "tile_scale_x": {
+          "type": "number",
+          "description": "平铺水平缩放，百分比，100 为原大"
+        },
+        "tile_scale_y": {
+          "type": "number",
+          "description": "平铺垂直缩放，百分比，100 为原大"
+        },
+        "tile_align": {
+          "type": "string",
+          "enum": [
+            "tl",
+            "t",
+            "tr",
+            "l",
+            "ctr",
+            "r",
+            "bl",
+            "b",
+            "br"
+          ],
+          "description": "平铺对齐。省略为 tl"
+        },
+        "tile_mirror": {
+          "type": "string",
+          "enum": [
+            "none",
+            "x",
+            "y",
+            "xy"
+          ],
+          "description": "平铺镜像。省略为 none"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_ppt_transition",
+    "client_method": "presentation.transition",
+    "description": "按 slide_id 列出或改换页过渡。禁止只凭本句调用。本任务里还没读过 skill ppt-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "list",
+            "get",
+            "set",
+            "clear"
+          ],
+          "description": "list=全表；get=单页；set=设置；clear=只清效果（不动换页方式）"
+        },
+        "slide_id": {
+          "type": "string",
+          "description": "COM Slide.SlideID；get/set/clear 必填；list 禁止传"
+        },
+        "effect": {
+          "type": "string",
+          "description": "白名单：none/fade/push/wipe/cover/uncover/cut；set 必填"
+        },
+        "dir": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "up",
+            "down"
+          ],
+          "description": "push/wipe/cover/uncover 必填"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "description": "过渡时长毫秒；省略则保持/宿主默认"
+        },
+        "advance_on_click": {
+          "type": "boolean",
+          "description": "单击换页；set 未传则保持原值"
+        },
+        "advance_after_ms": {
+          "type": "integer",
+          "description": "定时换页毫秒；set 未传则保持原值；传了则开启定时"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_process_comments",
+    "client_method": "document.processComments",
+    "description": "在 Word/WPS 文字稿增加或删除批注。纯文字用 text，带图用 content 的 path。删除用列出时的序号。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "comments": {
+          "type": "array",
+          "description": "批注操作列表。一条也要放进数组。只有 add 和 delete。",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "add",
+                  "delete"
+                ],
+                "description": "add 增加一条批注；delete 按列出时的全文序号删一条。"
+              },
+              "text": {
+                "type": "string",
+                "description": "纯文字 add 用这个。批注正文，不能为空白。带图时改传 content，不要和 content 一起传。delete 不要传。"
+              },
+              "content": {
+                "type": "array",
+                "description": "带图的 add 用这个，不要同时传 text。按写入顺序放 text 段 {\"type\":\"text\",\"text\":\"…\"}和 image 段 {\"type\":\"image\",\"path\":\"工作区或绝对路径\"}。path 指向已有文件，写入批注的是原图。参数里不要放 base64。"
+              },
+              "target": {
+                "type": "object",
+                "description": "仅 add 可选。与改字 target 同构，六选一。段: {\"paragraph_codes\":\"P_xxx\"}；真空格: {\"codes\":\"T_xxx_r_c\"}；表: {\"table\":\"T_xxx\"}；Chart: {\"chart\":\"C_xxx\"}；图片: {\"image\":\"I_xxx\"}；开头: {\"position\":\"start\"}。省略则用调用开始时的选区：有选中的字盖住这段字，只有光标就挂在光标上。不要传 in_table，不要传 author。"
+              },
+              "index": {
+                "type": "integer",
+                "description": "仅 delete 必填。F_list_comments 返回的全文序号，从 1 起。一条只删这一条。不要用句子码删。"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "comments"
+      ]
+    }
+  },
+  {
+    "name": "F_process_document_actions",
+    "client_method": "document.processActions",
+    "description": "按编码对 Word/WPS 做替换、删除、插入。insert/replace 须看上下文，需要另起一段时在文本末尾加 \\r。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "array",
+          "description": "要执行的操作列表",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "replace",
+                  "delete",
+                  "insert"
+                ],
+                "description": "操作类型：replace替换、delete删除、insert插入"
+              },
+              "detail": {
+                "type": "object",
+                "description": "insert/replace 看上下文：需另起一段时在 insert/new 末尾加 \\r（工具不自动补）。操作详情。insert/new 为字符串时 **必须**含 format.char_format；为文本片数组 [{text, format}, …] 时每片必带 format（条上 format 忽略）。format 可从抽样的 F_get_format_context 抄，或用默认宋体/12；禁止为凑 format 全文逐句读格式。delete 不需要 format；定位与 replace 一样写 original（也认 deletion / target）。字符串字段（insert、new 等）在 arguments JSON 中必须正确转义双引号与换行。"
+              }
+            },
+            "required": [
+              "type",
+              "detail"
+            ]
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_read_excel_range",
+    "client_method": "workbook.readRange",
+    "description": "按工作表名+A1 读取一块单元格（值或公式）。大表算数用 path 导出，不要扫回包 table。筛选隐藏的行不出现在表格和导出里。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "type": "string",
+          "description": "工作表名（必填）；中文原样。不要把「表名!A1」写进 range。"
+        },
+        "range": {
+          "type": "string",
+          "description": "可选。纯 A1，如 A1:G40 或 C3。省略则读该 sheet 的 UsedRange（无 path 时仍受 100 行×40 列 / 4000 格上限截断。"
+        },
+        "content": {
+          "type": "string",
+          "enum": [
+            "value",
+            "formula"
+          ],
+          "description": "可选，默认 value。"
+        },
+        "path": {
+          "type": "string",
+          "description": "可选。导出 CSV 的目标（如 profit_in.csv）。有 path 时不回 <table>，上限 50000×50 / 2500000 格，超限整单失败。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "sheet"
+      ]
+    }
+  },
+  {
+    "name": "F_read_file",
+    "client_method": "file.read",
+    "description": "读本机绝对路径或工作区相对名下的文件。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "要读取的文件。C:\\ / D:\\ / \\\\ 开头=本机绝对路径，只读本机。其它（裸名、相对路径、含 ../）=当前对话会话目录。旧参数 filename 仍认。。"
+        },
+        "encoding": {
+          "type": "string",
+          "description": "文件编码格式（默认为auto自动检测，可选：utf-8, gb2312, ascii, unicode）",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "utf-8",
+            "gb2312",
+            "ascii",
+            "unicode"
+          ]
+        },
+        "max_length": {
+          "type": "integer",
+          "description": "本窗最多读多少字。",
+          "default": 8000
+        },
+        "offset": {
+          "type": "integer",
+          "description": "从文件开始位置跳过的字符数（默认为0）",
+          "default": 0
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "一次看多张图片。与 path 同时传时，path 放在本数组前面；"
+        },
+        "detailed": {
+          "type": "boolean",
+          "description": "仅 Word/Excel/PPT/PDF。",
+          "default": false
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_read_ppt_html",
+    "client_method": "presentation.readHtml",
+    "description": "按页读约定 HTML。定位先 content_only 骨架，不要一上来 query。compact 看结构；完整骨架只留给对齐装饰/看 z。query 是后备（骨架对不上 / 面积排名 / 只要表）。摸布局用截图；不要主动 full=true。禁止只凭本句调用。本任务里还没读过 skill ppt-html 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "slide_id": {
+          "type": "string",
+          "description": "COM Slide.SlideID 字符串，须从 F_get_presentation_content 抄写；禁止用第 N 页"
+        },
+        "path": {
+          "type": "string",
+          "description": "可选。写出本窗返回（骨架或详细叶子）的目标。C:\\ / D:\\ / \\\\ 开头=本机绝对路径；"
+        },
+        "full": {
+          "type": "boolean",
+          "description": "可选，默认 false。"
+        },
+        "compact": {
+          "type": "boolean",
+          "description": "可选，默认 false。"
+        },
+        "content_only": {
+          "type": "boolean",
+          "description": "可选，默认 false。"
+        },
+        "min_area": {
+          "type": "number",
+          "description": "可选。仅与 content_only 同传。真图页面积下限（width%×height%/100），默认 1。这页大图约 1 能留下；"
+        },
+        "shape_id": {
+          "type": "string",
+          "description": "可选。完整 ShapeId（sid{SlideID}-s{Id}）。不传=整页骨架（只展开 3 层，section 不算层）。传入：叶子=详细 shape；"
+        },
+        "query": {
+          "type": "array",
+          "description": "可选。后备，不要一上来用。本页按属性搜叶子，1～8 条 {attr, pattern}。定位先 content_only；",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attr": {
+                "type": "string",
+                "description": "text / data-shape-type / shape_id / data-rasterized-from。data-rasterized-from：筛掉 freeform 等栅格装饰；真插入图通常为空（pattern ^$）。"
+              },
+              "pattern": {
+                "type": "string",
+                "description": ".NET 正则；同一条里 | 即 OR。筛类型写 chart、picture、textbox、chart|picture；栅格来源写 freeform 或 ^$。"
+              }
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "description": "可选。与 query（或 attr+pattern）或叶子 shape_id 同传。1～24 个名字，点名要写出的约定属性。query 不传 fields=默认。",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attr": {
+          "type": "string",
+          "description": "短写一条 query 的 attr；须同时传 pattern。"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "短写一条 query 的 .NET 正则；须同时传 attr。"
+        },
+        "match": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or"
+          ],
+          "description": "多条 query 必须写：and=同一叶子同时满足，or=两类叶子并集。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "slide_id"
+      ]
+    }
+  },
+  {
+    "name": "F_render_svg",
+    "client_method": "workspace.renderSvg",
+    "description": "把 SVG 渲成会话工作区 PNG，不插入文档。禁止只凭本句调用。本任务里还没读过 skill create-diagram 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "svg": {
+          "type": "string",
+          "description": "与 path 二选一。完整 SVG 文本，根节点须为 <svg>。禁止 script / 外部 http(s) 链接。"
+        },
+        "path": {
+          "type": "string",
+          "description": "与 svg 二选一。须为 .svg 文件。C:\\ / D:\\ / \\\\ 开头=本机绝对路径；其它=当前对话会话目录。"
+        },
+        "filename": {
+          "type": "string",
+          "description": "可选。工作区 PNG 裸名，须 .png。省略则自动起名。已有同名文件则失败，不覆盖。"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "F_replace_document_from_file",
+    "client_method": "document.replaceFromFile",
+    "description": "用工作区文件内容替换当前文字渠道定位处。需要另起一段时在 txt 末尾加 \\r。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "替换后的新文本。C:\\ / D:\\ / \\\\ 开头=本机绝对路径；"
+        },
+        "original": {
+          "type": "object",
+          "description": "与 process_actions replace 的 original 同构。"
+        },
+        "format": {
+          "type": "object",
+          "description": "字符格式（与 process_actions detail.format 同语义）。只认 char_format。",
+          "properties": {
+            "char_format": {
+              "type": "object",
+              "properties": {
+                "font_name": {
+                  "type": "string",
+                  "description": "字体名。写入 Name 与 NameFarEast"
+                },
+                "font_size": {
+                  "type": "number",
+                  "description": "字号，磅"
+                },
+                "font_color": {
+                  "type": "string",
+                  "description": "#RRGGBB 或 automatic"
+                },
+                "background_color": {
+                  "type": "string",
+                  "description": "字符底纹。写字缺省为浅黄"
+                },
+                "is_bold": {
+                  "type": "boolean",
+                  "description": "加粗"
+                },
+                "has_underline": {
+                  "type": "boolean",
+                  "description": "有则单线，无则无线"
+                },
+                "has_strikethrough": {
+                  "type": "boolean",
+                  "description": "删除线"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Font.Name"
+                },
+                "name_ascii": {
+                  "type": "string",
+                  "description": "西文字体"
+                },
+                "name_far_east": {
+                  "type": "string",
+                  "description": "中文字体"
+                },
+                "name_bi": {
+                  "type": "string",
+                  "description": "复杂文种字体"
+                },
+                "name_other": {
+                  "type": "string",
+                  "description": "其他字体"
+                },
+                "size_bi": {
+                  "type": "number",
+                  "description": "复杂文种字号"
+                },
+                "bold_bi": {
+                  "type": "boolean",
+                  "description": "复杂文种加粗"
+                },
+                "is_italic": {
+                  "type": "boolean",
+                  "description": "斜体"
+                },
+                "italic_bi": {
+                  "type": "boolean",
+                  "description": "复杂文种斜体"
+                },
+                "color_index": {
+                  "type": "string",
+                  "description": "调色板字色，如 wdRed"
+                },
+                "color_index_bi": {
+                  "type": "string",
+                  "description": "复杂文种调色板字色"
+                },
+                "text_color": {
+                  "type": "object",
+                  "description": "主题色对象：rgb、object_theme_color、brightness"
+                },
+                "underline_color": {
+                  "type": "string",
+                  "description": "下划线颜色，#RRGGBB 或 automatic"
+                },
+                "diacritic_color": {
+                  "type": "string",
+                  "description": "发音符号颜色"
+                },
+                "underline": {
+                  "type": "string",
+                  "description": "下划线线型，如 wdUnderlineSingle"
+                },
+                "double_strikethrough": {
+                  "type": "boolean",
+                  "description": "双删除线"
+                },
+                "is_superscript": {
+                  "type": "boolean",
+                  "description": "上标"
+                },
+                "is_subscript": {
+                  "type": "boolean",
+                  "description": "下标"
+                },
+                "shadow": {
+                  "type": "boolean",
+                  "description": "阴影"
+                },
+                "outline": {
+                  "type": "boolean",
+                  "description": "空心"
+                },
+                "emboss": {
+                  "type": "boolean",
+                  "description": "阳文"
+                },
+                "engrave": {
+                  "type": "boolean",
+                  "description": "阴文"
+                },
+                "small_caps": {
+                  "type": "boolean",
+                  "description": "小型大写"
+                },
+                "all_caps": {
+                  "type": "boolean",
+                  "description": "全部大写"
+                },
+                "emphasis_mark": {
+                  "type": "string",
+                  "description": "着重号，如 wdEmphasisMarkOverSolidCircle"
+                },
+                "scaling": {
+                  "type": "number",
+                  "description": "字符缩放百分比"
+                },
+                "spacing": {
+                  "type": "number",
+                  "description": "字符间距，磅"
+                },
+                "position": {
+                  "type": "number",
+                  "description": "字符位置，磅"
+                },
+                "kerning": {
+                  "type": "number",
+                  "description": "字距调整，磅"
+                },
+                "disable_character_space_grid": {
+                  "type": "boolean",
+                  "description": "不按网格对齐字符"
+                },
+                "ligatures": {
+                  "type": "string",
+                  "description": "连字，如 wdLigaturesStandard"
+                },
+                "number_form": {
+                  "type": "string",
+                  "description": "数字形式"
+                },
+                "number_spacing": {
+                  "type": "string",
+                  "description": "数字间距"
+                },
+                "stylistic_set": {
+                  "type": "string",
+                  "description": "样式集"
+                },
+                "contextual_alternates": {
+                  "type": "boolean",
+                  "description": "上下文替代项"
+                },
+                "shading": {
+                  "type": "object",
+                  "description": "texture、background_pattern_color、foreground_pattern_color"
+                },
+                "borders": {
+                  "type": "object",
+                  "description": "outside_line_style、outside_line_width、outside_color"
+                },
+                "fill": {
+                  "type": "object",
+                  "description": "visible、transparency、fore_color"
+                },
+                "glow": {
+                  "type": "object",
+                  "description": "radius、transparency、color"
+                },
+                "line": {
+                  "type": "object",
+                  "description": "visible、weight、transparency、dash_style、fore_color"
+                },
+                "reflection": {
+                  "type": "object",
+                  "description": "type、transparency、size"
+                },
+                "text_shadow": {
+                  "type": "object",
+                  "description": "visible、type、transparency、offset_x、offset_y、fore_color"
+                },
+                "highlight_color_index": {
+                  "type": "string",
+                  "description": "突出显示，无则为 wdNoHighlight"
+                },
+                "language_id": {
+                  "type": "string",
+                  "description": "校对语言，如 wdSimplifiedChinese"
+                },
+                "language_id_far_east": {
+                  "type": "string",
+                  "description": "中日韩校对语言"
+                },
+                "no_proofing": {
+                  "type": "boolean",
+                  "description": "不检查拼写或语法。WPS 通道写入直接报错"
+                },
+                "fit_text_width": {
+                  "type": "number",
+                  "description": "适应宽度，磅。0 表示关掉"
+                }
+              }
+            }
+          }
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "path",
+        "original"
+      ]
+    }
+  },
+  {
+    "name": "F_restore_document_checkpoint",
+    "client_method": "document.restoreCheckpoint",
+    "description": "恢复到指定文档检查点。禁止只凭本句调用。本任务里还没读过 skill word-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "description": "副本时间戳，与 list 中「副本{timestamp}」一致，如 20260611_143022_456"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "timestamp"
+      ]
+    }
+  },
+  {
+    "name": "F_run_terminal",
+    "client_method": "terminal.run",
+    "description": "在桌面端本机终端执行一条命令。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "交给本机 PowerShell 的命令字符串。一次一条，等结束后收回输出。"
+        },
+        "cwd": {
+          "type": "string",
+          "description": "工作目录。仅会话刚打开或本次需切换时传入；省略则：新会话用当前对话前端目录，已有会话继承上次 cwd。"
+        },
+        "timeout_sec": {
+          "type": "integer",
+          "description": "本条命令超时秒数，默认 120，上限 300。超时杀当前命令进程树，会话不关。"
+        },
+        "use_managed_python": {
+          "type": "boolean",
+          "description": "true 时即使命令不像 Python 也先确保托管 Python 可用，并把会话 PATH 前置到托管解释器。默认按命令字符串启发式判断。"
+        }
+      },
+      "required": [
+        "command"
+      ]
+    }
+  },
+  {
+    "name": "F_search_document_format",
+    "client_method": "document.searchDocumentFormat",
+    "description": "按最终格式搜索。kind=character 和 kind=paragraph 都收 P_。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "character",
+            "paragraph"
+          ],
+          "description": "character 搜字符最终格式，paragraph 搜段落最终格式。一次只走一种"
+        },
+        "query": {
+          "type": "array",
+          "description": "每项 attr 加 pattern。pattern 是正则，一条里的 | 是这个键自己的或",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attr": {
+                "type": "string"
+              },
+              "pattern": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "match": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or"
+          ],
+          "description": "多条 query 时必填。and 是同一截或同一段同时满足，or 是并集。一条时可省略"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "kind",
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "F_switch_default_channel",
+    "client_method": "channel.setDefault",
+    "description": "把默认渠道切到已打开的某个短号。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "channel_id": {
+          "type": "string",
+          "description": "要设为默认的操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）。"
+        }
+      },
+      "required": [
+        "channel_id"
+      ]
+    }
+  },
+  {
+    "name": "F_toc",
+    "client_method": "document.toc",
+    "description": "读、插入、更新、删除或复位一份目录。禁止只凭本句调用。本任务里还没读过 skill document-toc 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "get",
+            "insert",
+            "update",
+            "delete",
+            "reset"
+          ],
+          "description": "get 读一份，insert 插入，update 局部更新，delete 删除，reset 把目录样式换回宿主自带。"
+        },
+        "toc_id": {
+          "type": "string",
+          "description": "目录编号 ewC_。display 里的 [目录域 ewC_…] 就是它。get、update、delete、reset 必填。"
+        },
+        "at": {
+          "type": "string",
+          "description": "insert 的位置。start（默认）、目录外的段编码，或另一份目录的 ewC_（插在它前面）。"
+        },
+        "xml": {
+          "type": "string",
+          "description": "toc XML。content 是收哪些大纲级别、额外样式和起止段；"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "F_workspace_info",
+    "client_method": "workspace.info",
+    "description": "查询当前对话工作区在本机的会话目录绝对路径。",
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "F_write_excel_range",
+    "client_method": "workbook.writeRange",
+    "description": "按工作表名+A1 写入一块单元格，或清空。一次灌整份 CSV，不要按约 90 行切。禁止只凭本句调用。本任务里还没读过 skill excel-operations 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "sheet": {
+          "type": "string",
+          "description": "工作表名（必填）；中文原样。"
+        },
+        "range": {
+          "type": "string",
+          "description": "纯 A1。单格（如 C3）= 左上角锚点，按 CSV 行×列向右下铺；矩形（如 C3:E10）须与 CSV 完全同形。禁止含 !。"
+        },
+        "path": {
+          "type": "string",
+          "description": "CSV 源（与 clear 互斥）。"
+        },
+        "clear": {
+          "type": "boolean",
+          "description": "可选。true 时只 ClearContents(range)，不要传 path。"
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "操作渠道号（w1/x1/p1/b1，见「当前已打开文档与渠道」）；省略则使用默认渠道。"
+        }
+      },
+      "required": [
+        "sheet",
+        "range"
+      ]
+    }
+  },
+  {
+    "name": "F_write_file",
+    "client_method": "file.write",
+    "description": "整文件写入本机绝对路径或工作区相对名。禁止只凭本句调用。本任务里还没读过 skill write-file 就先读一次。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "C:\\ / D:\\ / \\\\ 开头=本机绝对路径；其它=当前对话工作区相对名。"
+        },
+        "content": {
+          "type": "string",
+          "description": "整文件 UTF-8 内容；写 .py 也用本字段。"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ]
+    }
+  },
+  {
+    "name": "F_list_open_channels",
+    "client_method": "channel.listOpen",
+    "description": "操作已打开文档前先调用本工具。返回里才是可用的 channel_id。只用返回的 channel_id，不要编造。没有打开的渠道时列表为空。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
+]
