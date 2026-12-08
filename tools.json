@@ -4415,6 +4415,21 @@
     }
   },
   {
+    "name": "F_set_workspace_root",
+    "client_method": "workspace.setRoot",
+    "description": "设置本机工作区根目录。之后的相对路径写进这个根下的当前会话目录。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "本机绝对路径。"
+        }
+      },
+      "required": ["path"]
+    }
+  },
+  {
     "name": "F_workspace_info",
     "client_method": "workspace.info",
     "description": "查询当前对话工作区在本机的会话目录绝对路径。",

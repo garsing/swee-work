@@ -101,12 +101,13 @@ function callHost(payload) {
   });
 }
 
-async function invoke(method, parameters) {
+async function invoke(method, parameters, sessionId) {
   await ensureHost();
   const reply = await callHost({
     id: String(Date.now()),
     op: "invoke",
     method,
+    session_id: sessionId || "",
     parameters: parameters || {}
   });
   if (!reply.ok) {
@@ -166,8 +167,9 @@ export function apply(ctx) {
         schema: { type: "json" },
         render: (_args, value) => [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }]
       },
-      async execute(args) {
-        return invoke(tool.client_method, args);
+      async execute(args, exec) {
+        const sessionId = exec && exec.agent && exec.agent.id ? String(exec.agent.id) : "";
+        return invoke(tool.client_method, args, sessionId);
       }
     }));
   }
