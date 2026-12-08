@@ -1854,7 +1854,7 @@
   {
     "name": "F_browser_navigate",
     "client_method": "browser.navigate",
-    "description": "打开或跳转易写浏览器页面。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。",
+    "description": "打开或跳转内置浏览器页面。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1864,7 +1864,7 @@
         },
         "visible": {
           "type": "boolean",
-          "description": "是否显示易写浏览窗。省略或 true=显示独立浏览窗，并让 Desktop 进入缩小版；false=隐藏（不抢焦点、不缩 Desktop）。默认 true。"
+          "description": "是否显示内置浏览窗。省略或 true=显示独立浏览窗，并让 Desktop 进入缩小版；false=隐藏（不抢焦点、不缩 Desktop）。默认 true。"
         },
         "channel_id": {
           "type": "string",
@@ -1872,7 +1872,7 @@
         },
         "host": {
           "type": "string",
-          "description": "打开用哪个浏览器：yiwrite（易写内置窗）| chrome | edge。"
+          "description": "打开用哪个浏览器：yiwrite（内置窗）| chrome | edge。"
         }
       },
       "required": [
@@ -1889,7 +1889,7 @@
       "properties": {
         "channel_id": {
           "type": "string",
-          "description": "浏览器 channel_id（如 b1；易写窗或侧栏 Chrome/Edge 页）；省略则使用默认渠道（须为仍存活的浏览器页）。"
+          "description": "浏览器 channel_id（如 b1；内置窗或侧栏 Chrome/Edge 页）；省略则使用默认渠道（须为仍存活的浏览器页）。"
         },
         "ref": {
           "type": "string",

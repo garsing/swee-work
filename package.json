@@ -2,7 +2,7 @@
   "name": "swee-work",
   "version": "0.1.0",
   "type": "module",
-  "description": "Operate Word, WPS, Excel, PowerPoint, and the YiWrite browser without the EasyWrite desktop app.",
+  "description": "Operate local Word, WPS, Excel, and PowerPoint. The plugin starts its own helper.",
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json"

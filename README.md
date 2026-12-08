@@ -1,6 +1,6 @@
 # swee-work
 
-在 DeepSeek Harness 里操作本机已经打开的 Word、WPS、Excel 和 PowerPoint。插件会自己拉起本机程序，不需要安装或打开易写桌面端。
+在 DeepSeek Harness 里操作本机已经打开的 Word、WPS、Excel 和 PowerPoint。插件会自己拉起本机程序，不需要安装或打开桌面端。
 
 只支持 Windows。本机需要已经安装 Word 或 WPS。
 

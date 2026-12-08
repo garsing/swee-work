@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "swee-work",
-    "description": "Read and edit Word, WPS, Excel, and PowerPoint on this computer. The plugin starts its own helper. The EasyWrite desktop app does not need to be open."
+    "description": "Read and edit Word, WPS, Excel, and PowerPoint on this computer. The plugin starts its own helper. A separate desktop app does not need to be open."
   }
 }

@@ -1,7 +1,7 @@
 ---
 name: browser-operations
 description: >-
-  易写浏览器打开、快照、点选与下载。对上此类任务先读本文件。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
+  内置浏览器打开、快照、点选与下载。对上此类任务先读本文件。 改的是本机已经打开的 Word、WPS、Excel、PowerPoint 窗口，用 F_*。
 ---
 
 再读一份技能时调用 skill 工具，参数是登记名。本目录 references/ 按本次 skill 加载结果里的资源根读取。
@@ -40,7 +40,7 @@ iframe：嵌套的几层会在同一次快照里展开，只要总节点数没�
 按 ref 点击、输入、滚动、按键或选择。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。
 
 ### F_browser_navigate
-打开或跳转易写浏览器页面。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。
+打开或跳转内置浏览器页面。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。
 
 ### F_browser_snapshot
 读取当前页无障碍树并得到可抄写的 ref。禁止只凭本句调用。本任务里还没读过 skill browser-operations 就先读一次。

@@ -95,7 +95,7 @@ function callHost(payload) {
           }
         }
       });
-      socket.on("error", () => reject(new Error("连不上易写本机程序")));
+      socket.on("error", () => reject(new Error("连不上本机程序")));
       socket.write(JSON.stringify(payload) + "\n");
     }).catch(reject);
   });

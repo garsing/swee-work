@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "swee-work",
-    "description": "在本机读写 Word、WPS、Excel 和 PowerPoint。插件会自己拉起本机程序，不需要打开易写桌面端。"
+    "description": "在本机读写 Word、WPS、Excel 和 PowerPoint。插件会自己拉起本机程序，不需要另开桌面端。"
   }
 }
