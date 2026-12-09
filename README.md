@@ -6,6 +6,8 @@ swee-work 是 DeepSeek Harness 的 Windows 插件。它接在本机已经安装�
 
 仓库：<https://github.com/garsing/swee-work>
 
+QQ：289223397
+
 ---
 
 ## 一、产品特色
