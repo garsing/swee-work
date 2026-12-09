@@ -22,7 +22,7 @@
   "App": {
     "Name": "WordAddIn1",
     "Version": "1.0.0",
-    "DebugCategories": [],
+    "DebugCategories": ["timing", "ppt_html"],
     "BackendProcessTextLengthThreshold": 60000,
     "PreferPdfActivePrinterOnStartup": true
   },
