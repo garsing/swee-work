@@ -1,6 +1,7 @@
 {
   "name": "swee-work",
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "description": "Operate local Word, WPS, Excel, and PowerPoint. The plugin starts its own helper.",
   "exports": {
@@ -13,7 +14,9 @@
     "cordis.patch.yml",
     "locale",
     "host",
-    "skills"
+    "skills",
+    "LICENSE",
+    "NOTICE"
   ],
   "dsh": {
     "bundle": {
