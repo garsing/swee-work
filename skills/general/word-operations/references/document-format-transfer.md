@@ -28,7 +28,7 @@
 
 渠道源与 KB 源 **互斥**。禁止 `target_*`。
 
-**未知 storage uuid** 且用户给了路径/库名/模糊文件名 → **必须**按 **kb-operations `references/knowledge-base-search.md`「找文件失败时的强制降级」** 定位模板：
+**未知 storage uuid** 且用户给了路径/库名/模糊文件名 → **本机没有知识库检索**。向用户要可打开的本地 Word 路径后再套版。下列知识库降级步骤在本机做不到：
 
 1. **先** `这一步做不到`（若尚未加载）；
 2. `document_name` 精确全名（含 `.docx` 等后缀）→ 失败则 **`document_path` + regex**（**不得**只换 `query` 或截图猜文件）；

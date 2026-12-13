@@ -32,7 +32,7 @@ description: >-
 1. F_get_document_content（编码；不是读格式）
 2. 需要抄稿内样式时：F_get_format_context **一次 items** 抽你即将写入、且样式还不知道的少数落点
    （例如 1 段正文 + 1 段标题，可与不连续代表段落放在同一数组）。同类 fingerprint 复用，不要对全稿每个 P_ 各打一次。
-   一项只有 target_paragraph_codes；不连续由工具拆开。不要传 S_ / target_codes。
+   一项只有 target_paragraph_codes；不连续由工具拆开。不要传 S_ / target_codes。段中图或图表用 display 里的切码 `P_xxxxx_a` / `_b` / `#1`，没有光杆就不要传光杆；套到的是这一截。
 3. 把 char_format 抄进 detail.format（可少填）：
    - 对照抽样结果：{"format":{"char_format":{…}}}
    - **默认不要抄 `background_color`**，除非用户明确要某种具体底色

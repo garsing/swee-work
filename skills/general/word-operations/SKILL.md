@@ -15,7 +15,7 @@ description: >-
 ## 改字（必须）
 
 1. 先 `F_get_document_content` 读编码。空文档禁止锚空段。空文档 / 要插在正文最前：`target: {"position":"start"}`。不要省略 target 碰运气，不要请用户移光标。首写可抄 JSON 见 skill `document-format`。
-   表内第一段和末段在 `[P_… start]` 后带 `[in_table=T_xxx]`（旁标，不是编码、不是入参）。第一段表示这里在表内，无法在表外插入文字。要插在表后用 `target.table`，不要锚末段；嵌套表的表后仍在父单元格内。要接在该段后仍用 `paragraph_codes`，可加 `text`。
+   表内第一段和末段在 `[P_… start]` 后带 `[in_table=T_xxx]`（旁标，不是编码、不是入参）。第一段表示这里在表内，无法在表外插入文字。要插在表后用 `target.table`，不要锚末段；嵌套表的表后仍在父单元格内。要接在该段后仍用 `paragraph_codes`，可加 `text`。段中有图或图表时，空隙码是 `P_xxxxx_a`、`_b`，用完 `z` 之后是 `#1`。display 里没有光杆就不要传光杆。只改这一截就传对应切码，Range 不含图。
 2. replace / insert 前读 skill `document-format`。调用时必须带 `format`。`<autonum v="…"/>` 是 Word 自动编号或项目符号，`v` 是窗口上的标记，不是正文。改字时不要抄这枚标记，也不要在正文里另写一套序号。要取消这段的自动编号，对这段调用 `F_apply_paragraph_format`，`list.kind` 为 `none`。没有这枚标记、正文里自己出现的 `1.` 是手打的字。`F_get_format_context` **一次 items 抽需要抄的样式**（少量代表段），禁止全文逐段各调；同类复用，空稿/已够用则默认宋体/12。抄样式**默认不要带 `background_color`**。客户端给新字打标记：缺省或 `automatic` 时 `highlight_color_index` 设为 `wdYellow`；只有具体 `background_color` 才写成该字符底纹。多段写入：同一落点用**一条** `insert`/`new`（分段 `\r`；换样式则 `insert` 为 `{text,format}[]`，每片必带 format）。不同落点才一次调用多条动作。不要对同一 `paragraph_codes` 写多条 insert。不要先插再逐条 `F_apply_document_format`。insert/replace 须看前后文：新内容应自成一段或后面原文应从新段起时，在 `insert`/`new`（或 from_file 的 txt）末尾加 `\r`（工具不自动补）；同一段内续写则不要加。
 3. 从文件插入/替换同样先读 `document-format`。
 4. 润色流程见 skill `document-polish`。做目录先读 skill `document-toc`。格式迁移见本族 `references/document-format-transfer.md`。一段或整篇写完后禁止视觉校验，不要截图看文字稿，不要为了页面效果再改一版。
