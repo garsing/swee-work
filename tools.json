@@ -4282,7 +4282,7 @@
   {
     "name": "F_run_terminal",
     "client_method": "terminal.run",
-    "description": "在本机终端执行一条命令。",
+    "description": "在桌面端本机终端执行一条命令。",
     "parameters": {
       "type": "object",
       "properties": {
