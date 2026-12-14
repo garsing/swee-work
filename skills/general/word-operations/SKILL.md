@@ -27,7 +27,7 @@ description: >-
 - 稿内图表 XML：`references/chart-operations.md` / `references/create-chart.md`；**ChartConfig 属性全表** `references/chart-config-attrs.md`（合集取值与 PPT 相同；禁止猜元素名、禁止把 `data-*` 属性塞进 XML）。
 - 数据溯源：`references/data-provenance.md`。
 - 示意图：纯技能 `create-diagram`（先 `F_render_svg` 再 `F_insert_image`）；Matplotlib：工作区出图后 `F_insert_image`。
-- 对话框上传的图：插入用用户消息里的 `本机路径` + `F_insert_image`。看知识库图片用 `storage_doc_uuid` + `F_capture_document_page_image`。不要 `F_run_terminal` 列目录找图。Word/WPS 页截图暂时不支持，不要对文字稿或知识库 Word 调用。
+- 对话框上传的图：插入用用户消息里的 `本机路径` + `F_insert_image`。看知识库图片用 `storage_doc_uuid` + `F_capture_document_page_image`。不要用终端列目录找图。Word/WPS 页截图暂时不支持，不要对文字稿或知识库 Word 调用。
 - 用户说删掉这张图 / 不要这张误插的图：用 `F_delete_image`，传 `image_id`（`I_`）。不要 `F_process_document_actions` delete，不要对 `I_` 调 `F_delete_chart`。
 - `\r` / `\f` / `^b` 都是切断符：`\r` 后面从新行起，`\f` 后面从新页起，`^b` 后面从新节起（下一页分节）。读文 display 里看得到。`^b` 不是 `\b`，也不是脚注 `^f`。
 - `F_process_document_actions` **支持插入、删除、替换** `\f` 和 `^b`：写在 `insert` / `new` 里即切断；delete 带符的那一段会连切断一起删；replace 的 `new` 去掉符即只留字、取消切断。

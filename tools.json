@@ -1944,15 +1944,6 @@
     }
   },
   {
-    "name": "F_close_terminal",
-    "client_method": "terminal.close",
-    "description": "关闭当前对话的终端会话。",
-    "parameters": {
-      "type": "object",
-      "properties": {}
-    }
-  },
-  {
     "name": "F_copy_workspace_file",
     "client_method": "workspace.copyFile",
     "description": "在本机绝对路径与工作区相对名之间复制单个文件。",
@@ -4280,35 +4271,6 @@
     }
   },
   {
-    "name": "F_run_terminal",
-    "client_method": "terminal.run",
-    "description": "在桌面端本机终端执行一条命令。",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "command": {
-          "type": "string",
-          "description": "交给本机 PowerShell 的命令字符串。一次一条，等结束后收回输出。"
-        },
-        "cwd": {
-          "type": "string",
-          "description": "工作目录。仅会话刚打开或本次需切换时传入；省略则：新会话用当前对话前端目录，已有会话继承上次 cwd。"
-        },
-        "timeout_sec": {
-          "type": "integer",
-          "description": "本条命令超时秒数，默认 120，上限 300。超时杀当前命令进程树，会话不关。"
-        },
-        "use_managed_python": {
-          "type": "boolean",
-          "description": "true 时即使命令不像 Python 也先确保托管 Python 可用，并把会话 PATH 前置到托管解释器。默认按命令字符串启发式判断。"
-        }
-      },
-      "required": [
-        "command"
-      ]
-    }
-  },
-  {
     "name": "F_search_document_format",
     "client_method": "document.searchDocumentFormat",
     "description": "按最终格式搜索。kind=character 和 kind=paragraph 都收 P_。禁止只凭本句调用。本任务里还没读过 skill document-format 就先读一次。",
@@ -4426,7 +4388,9 @@
           "description": "本机绝对路径。"
         }
       },
-      "required": ["path"]
+      "required": [
+        "path"
+      ]
     }
   },
   {
